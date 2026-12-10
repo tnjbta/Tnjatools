@@ -147,6 +147,9 @@
     '.tbx-ov h2{font-family:"Bricolage Grotesque",Arial,sans-serif;font-weight:800;font-size:clamp(34px,9vw,52px);line-height:1.02;margin:6px 0 10px;color:#fff}' +
     '.tbx-ov p{max-width:420px;font-size:16px;line-height:1.5;margin:0 0 22px;color:#FFD9C2}' +
     '.tbx-ov a{color:#fff;font-weight:800;text-decoration:none;font-size:16px}' +
+    '.tbx-ov a.tbx-join{display:inline-block;background:#FF6B35;border-radius:14px;padding:14px 24px;font-size:17px;box-shadow:0 10px 24px rgba(0,0,0,.35)}' +
+    '.tbx-ov .tbx-s{display:block;font-size:13px;color:#FFD9C2;margin:10px 0 14px}' +
+    '.tbx-ov a.tbx-2{font-size:14px;font-weight:700;opacity:.85;text-decoration:underline}' +
     '.tbx-ov .tbx-x{position:absolute;top:16px;right:18px;background:none;border:none;color:#fff;font-size:28px;cursor:pointer;line-height:1}' +
     '.tbx-toast{position:fixed;left:12px;bottom:14px;z-index:95;display:flex;gap:10px;align-items:center;background:#2E150B;color:#FFF3D6;border-radius:16px;padding:8px 14px 8px 8px;box-shadow:0 10px 26px rgba(46,21,11,.35);font-family:Arial,sans-serif;font-size:13px;max-width:min(330px,calc(100vw - 120px));transform:translateY(140%);transition:transform .4s cubic-bezier(.2,1.3,.4,1);text-decoration:none}' +
     '.tbx-toast.on{transform:translateY(0)}' +
@@ -155,11 +158,14 @@
     '@media(max-width:699px){body.has-tbar .tbx-toast{bottom:84px}}';
   function addCss() { if (document.getElementById('tbx-css')) return; var s = document.createElement('style'); s.id = 'tbx-css'; s.textContent = css; document.head.appendChild(s); }
 
+  function isMember() { try { return !!localStorage.getItem('tnja_member_seen'); } catch (e) { return false; } }
   function reveal(b, first) {
     addCss();
     var ov = document.createElement('div'); ov.className = 'tbx-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'New badge: ' + b.name);
     ov.innerHTML = '<button class="tbx-x" aria-label="Close">&#10005;</button><div class="tbx-b">' + svg(b) + '</div>' +
-      '<div class="tbx-k">' + (first ? 'your first ever badge!' : 'new badge unlocked!') + '</div><h2>' + b.name + '</h2><p>' + b.story + '</p><a href="badges.html">view badges &nbsp;&rarr;</a>';
+      '<div class="tbx-k">' + (first ? 'your first ever badge!' : 'new badge unlocked!') + '</div><h2>' + b.name + '</h2><p>' + b.story + '</p>' +
+      (isMember() ? '<a href="badges.html">view badges &nbsp;&rarr;</a>'
+                  : '<a class="tbx-join" href="account.html">join free to keep it &nbsp;&rarr;</a><span class="tbx-s">Members keep their badges on every device. No password, ever.</span><a class="tbx-2" href="badges.html">view badges</a>');
     document.body.appendChild(ov);
     requestAnimationFrame(function () { ov.classList.add('on'); });
     confetti(80);
@@ -254,7 +260,7 @@
     });
     setTimeout(function () { if (d.isConnected) close(); }, 20000);
   }
-  window.TNJA_BADGES = { list: B, by: BY, get: get, put: put, svg: svg, award: award, reveal: reveal, confetti: confetti, code: code, sync: sync, restore: restore, claim: claim, merge: merge, askEasy: askEasy };
+  window.TNJA_BADGES = { isMember: isMember, list: B, by: BY, get: get, put: put, svg: svg, award: award, reveal: reveal, confetti: confetti, code: code, sync: sync, restore: restore, claim: claim, merge: merge, askEasy: askEasy };
 
 
   // ---------- mobile bottom bar with center Enroll (citizenM-style) ----------

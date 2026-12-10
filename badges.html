@@ -193,6 +193,7 @@ footer a{color:#FFD9C2}
 
 <section class="bsec">
   <h2>earned <span class="bnum" id="nEarned">0</span></h2>
+  <p id="bwait" hidden style="margin:-4px 0 14px;font-size:14.5px;font-weight:700;color:#A8562F">🔓 Not saved yet. <a href="account.html" style="color:#E8552E">Join free to keep them &rarr;</a></p>
   <div class="bgrid" id="gEarned"></div>
   <p class="bempty" id="eEarned" hidden>Nothing yet — but give it a few seconds. Something tells us you&rsquo;re about to get one. 👀</p>
 </section>
@@ -209,8 +210,9 @@ footer a{color:#FFD9C2}
 </section>
 <section class="bsec bnote" id="save">
   <h2>keep them forever 🧩</h2>
-  <p>Your badge code is <b id="bcode" style="font-family:var(--display);letter-spacing:1px">—</b>. Type it on another phone or laptop to bring your badges along. Or make a <a href="account.html" style="color:#E8552E;font-weight:800">free TNJA account</a> (no password, ever) and they&rsquo;ll follow you everywhere, plus the members-only guide to what to buy first.</p>
-  <p class="bfine">Badge codes save which badges you&rsquo;ve earned and when. No name or email unless you make an account. <a href="privacy.html#accounts" style="color:inherit">Privacy</a></p>
+  <p id="bkeep">Earn first, join to keep. <a href="account.html" style="color:#E8552E;font-weight:800">Join free</a> (no password, ever) and your badges are saved to your account, so they follow you to every phone, laptop and tablet. Members also get the members-only guide to what to buy first.</p>
+  <p class="bfine" id="bkfine">Until you join, your badges are kept on this device only. No name or email unless you make an account. <a href="privacy.html#accounts" style="color:inherit">Privacy</a></p>
+<script>(function(){try{if(localStorage.getItem('tnja_member_seen')){document.getElementById('bkeep').innerHTML='Your badges are saved to your account. Sign in with the same email on any phone, laptop or tablet and they&rsquo;re there.';document.getElementById('bkfine').hidden=true;}}catch(e){}})();</script>
 </section>
 </main>
 
@@ -237,6 +239,8 @@ function render(fresh){
   });
   document.getElementById('nEarned').textContent=ne;document.getElementById('nLeft').textContent=nl;
   document.getElementById('eEarned').hidden=ne>0;
+  try{var mem=T.isMember();document.getElementById('bwait').hidden=mem||ne===0;
+    if(!mem&&ne>0){document.getElementById('bm1').textContent='JOIN FREE TO KEEP MY BADGES';document.getElementById('bmp').textContent='You’ve earned '+ne+' badge'+(ne>1?'s':'')+' on this device. Join free and '+(ne>1?'they’re':'it’s')+' saved to your account for good, on every device.';}}catch(e){}
   document.getElementById('bcount').textContent=ne+' of '+T.list.length+' collected'+(ne===T.list.length?' — legend status 👑':'');
 }
 function clue(b){

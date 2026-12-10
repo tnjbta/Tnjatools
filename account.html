@@ -203,6 +203,7 @@ footer a{color:#FFD9C2}
   <div class="acard">
     <span class="nopw">🔑 no password, ever</span>
     <h2>join the family — it&rsquo;s free</h2>
+    <p id="bnudge" hidden style="background:#FFF1E6;border:2px dashed #F7A322;border-radius:14px;padding:10px 14px;font-weight:700;color:#2E150B;margin:0 0 12px"></p>
     <p class="ah">Type your email and we&rsquo;ll send you a sign-in code. Pop it in and you&rsquo;re in. Same thing every time you come back.</p>
     <div class="perks">
       <div class="perk"><span class="pe">📘</span><div><b>The members-only guide</b><span>&ldquo;Buy This First (and skip that)&rdquo;: what to buy, where to buy it, and what not to waste money on.</span></div></div>
@@ -361,14 +362,16 @@ footer a{color:#FFD9C2}
   <p class="afine" style="text-align:center">Signed in as <b id="aemail"></b></p>
 </div>
 
-<div class="acard" id="codecard">
+<div class="acard" id="codecard" hidden style="display:none">
   <h2>your badge code 🧩</h2>
-  <p class="ah">No account? No problem. This code saves your badges. Type it on another phone or laptop and they&rsquo;ll show up there too. Screenshot it!</p>
+  <p class="ah">This is <b>this device&rsquo;s</b> code. It saves your badges, no account needed. Screenshot it!</p>
   <div class="bcode"><span class="cc" id="mycode">—</span></div>
-  <form class="aform" id="rf" style="margin-top:14px" novalidate>
-    <input type="text" id="rc" placeholder="JUJU-XXX-XXX" aria-label="Badge code from another device" autocomplete="off" autocapitalize="characters">
+  <p class="ah" style="margin:18px 0 0;padding-top:14px;border-top:2px dashed #F5D9C8"><b>Earned badges on another phone or laptop?</b> Type <b>that device&rsquo;s</b> code here to bring them over. Each badge only counts once.</p>
+    <form class="aform" id="rf" style="margin-top:10px" novalidate>
+      <input type="text" id="rc" placeholder="code from your other device" aria-label="Badge code from another device" autocomplete="off" autocapitalize="characters">
     <button class="abtn ghost" type="submit">bring my badges here</button>
     <p class="amsg" id="rmsg" role="status" aria-live="polite"></p>
+      <p class="ah" style="font-size:13px;margin-top:8px">Have an account? Even easier: sign in with the same email on your other device and your badges follow you.</p>
   </form>
 </div>
 </main>
@@ -395,6 +398,7 @@ var rt=null;
 function resendTimer(){var b=$('cresend'),n=45;b.disabled=true;clearInterval(rt);b.textContent='resend code ('+n+')';
   rt=setInterval(function(){n--;if(n<=0){clearInterval(rt);b.disabled=false;b.textContent='resend code';}else b.textContent='resend code ('+n+')';},1000);}
 function showCode(){var c=T.code();$('mycode').textContent=c||'none yet';}
+(function(){try{var n=Object.keys(T.get()).length,e=$('bnudge');if(e&&n){e.hidden=false;e.textContent='🏅 You’ve earned '+n+' badge'+(n>1?'s':'')+' on this device. Join free to keep '+(n>1?'them':'it')+'.';}}catch(e){}})();
 
 function draw(m){
   me=m;view(true);
