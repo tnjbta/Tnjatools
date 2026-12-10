@@ -1,0 +1,110 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Student ID | The Nail Juice Academy&#174;</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="favicon-48.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#2E150B">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Bricolage Grotesque',system-ui,sans-serif;color:#2E150B;background:#FFF7F0;line-height:1.45}
+main{max-width:430px;margin:0 auto;padding:26px 20px 40px;display:flex;flex-direction:column;gap:16px}
+.kick{font-size:12px;font-weight:800;letter-spacing:2px;color:#8A4A2C}
+h1{font-size:26px;font-weight:800}
+.badge{border-radius:26px;overflow:hidden;background:#fff;border:2px solid #2E150B;box-shadow:0 14px 30px rgba(46,21,11,.2)}
+.btop{background:#2E150B;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.btop img{width:84px;height:auto;display:block}
+.btop .r{text-align:right}
+.btop .t{font-size:15px;font-weight:800;letter-spacing:2px;color:#FFC24B}
+.btop .s{font-size:11px;font-weight:600;color:#FFF7F0}
+.who{padding:18px 20px 6px}
+.who .n{font-size:26px;font-weight:800;line-height:1.15;overflow-wrap:anywhere}
+.who .p{font-size:14px;font-weight:600;color:#8A4A2C}
+.mid{padding:10px 20px 18px;display:flex;align-items:center;gap:16px}
+#qr{width:124px;height:124px;flex:none;border-radius:10px;border:1.5px solid #E7D3C6;background:#fff;padding:5px}
+#qr img,#qr canvas{width:100% !important;height:100% !important;display:block}
+.f{display:flex;flex-direction:column;gap:10px;min-width:0}
+.f small{display:block;font-size:11px;font-weight:800;letter-spacing:1.5px;color:#8A4A2C}
+.f b{font-size:17px;font-weight:800}
+.strip{padding:11px 20px;color:#fff;font-size:14px;font-weight:800;background:#1F7A4D}
+.strip.off{background:#8A2F46}
+.note{font-size:13px;color:#5C3A2A}
+.btn{display:block;width:100%;height:50px;border:0;border-radius:999px;background:#E8552E;color:#fff;font:800 16px 'Bricolage Grotesque',system-ui,sans-serif;cursor:pointer;text-align:center;line-height:50px;text-decoration:none}
+.btn.g{background:transparent;color:#2E150B;border:2px solid #2E150B;line-height:46px}
+.btn:focus-visible{outline:3px solid #FF3D8A;outline-offset:2px}
+.box{border-radius:18px;background:#FCE9DD;padding:16px 18px;font-size:15px}
+footer{text-align:center;font-size:12.5px;color:#5C3A2A;padding:0 20px 30px}
+footer a{color:#9A3412;font-weight:800}
+</style></head>
+<body>
+<main>
+  <div><div class="kick">THE NAIL JUICE ACADEMY</div><h1 id="h">Your student ID</h1></div>
+  <p class="box" id="msg" role="status">Loading your ID…</p>
+  <div id="view" hidden>
+    <div class="badge" id="badge">
+      <div class="btop"><img id="logo" src="tnja-logo.png" alt="The Nail Juice Academy"><div class="r"><div class="t" id="kind">STUDENT ID</div><div class="s">DPOR-licensed school · Norfolk, VA</div></div></div>
+      <div class="who"><div class="n" id="n"></div><div class="p" id="p"></div></div>
+      <div class="mid"><div id="qr" role="img" aria-label="Code that opens the verification page for this ID"></div>
+        <div class="f"><div><small id="idl">ID NUMBER</small><b id="idn"></b></div><div id="lxw" hidden><small>LICENSE EXPIRES</small><b id="lx"></b></div><div><small>VALID THROUGH</small><b id="vt"></b></div></div></div>
+      <div class="strip" id="strip"></div>
+    </div>
+    <p class="note" style="margin-top:16px">Issued by The Nail Juice Academy. Anyone can scan the code to confirm it&rsquo;s real. Bring a photo ID when you use it. Keep this link private: it&rsquo;s yours.</p>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">
+      <button class="btn" id="save" type="button">Save ID to my photos</button>
+      <a class="btn g" id="see" href="verify.html">See what a store sees</a>
+    </div>
+    <p class="note" style="margin-top:14px">Tip: in your browser&rsquo;s share menu, choose <b>Add to Home Screen</b> to keep your ID one tap away.</p>
+  </div>
+</main>
+<footer>The Nail Juice Academy&#174; · 2715 Monticello Ave., Suite D, Norfolk, VA 23517<br><a href="index.html">thenailjuiceacademy.com</a></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="tnja-community.js"></script>
+<script>
+(function(){
+var C=window.TNJA_SB,$=function(i){return document.getElementById(i);};
+var token=(new URLSearchParams(location.search).get('c')||'').trim();
+function fmt(d){var a=String(d||'').split('-');if(a.length<3)return String(d||'');return new Date(+a[0],+a[1]-1,+a[2]).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});}
+var cur=null,vurl='';
+function show(r,sample){
+  cur=r;var ed=r.role==='educator';cur.ed=ed;$('h').textContent=ed?'Your educator ID':'Your student ID';$('kind').textContent=ed?'EDUCATOR ID':'STUDENT ID';$('see').textContent=ed?'See what a scan shows':'See what a store sees';$('msg').hidden=!sample;if(sample)$('msg').textContent='Preview: this is a sample ID. Real ones appear once the database is connected.';
+  $('view').hidden=false;$('n').textContent=r.name;$('p').textContent=r.program;var lic=ed&&r.license;cur.lic=lic;$('idl').textContent=lic?'DPOR LICENSE NO.':'ID NUMBER';$('idn').textContent=lic?r.license:r.id;$('lxw').hidden=!(lic&&r.license_exp);$('lx').textContent=r.license_exp?fmt(r.license_exp):'';$('vt').textContent=fmt(r.valid);
+  var ok=r.status==='active';$('strip').className='strip'+(ok?'':' off');
+  $('strip').textContent=ok?('✓ Active '+(ed?'educator':'student')+' · valid with photo ID'):(r.status==='expired'?'This ID has expired':'This ID is no longer active');
+  vurl=new URL('verify.html?v='+encodeURIComponent(r.vcode),location.href).href;$('see').href=vurl;
+  var q=$('qr');q.textContent='';
+  if(window.QRCode)new QRCode(q,{text:vurl,width:240,height:240,colorDark:'#2E150B',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
+}
+function fail(t){$('view').hidden=true;$('msg').hidden=false;$('msg').textContent=t;}
+if(!C.ready){show({status:'active',name:'Sample Student',program:'Nail Technology Program',id:'TNJA-27-0142',valid:'2027-04-30',vcode:'SAMPLE'},true);}
+else if(!token){fail('This page opens from your personal ID link. Ask your instructor for it.');}
+else{C.rpc('student_id',{p_token:token}).then(function(r){if(!r||r.status==='not_found')fail('We couldn’t find that ID. Check the link, or ask your instructor for a new one.');else show(r,false);},function(e){fail(e.message);});}
+
+// Save the badge as a picture
+function rr(x,X,Y,W,H,R){x.beginPath();x.moveTo(X+R,Y);x.arcTo(X+W,Y,X+W,Y+H,R);x.arcTo(X+W,Y+H,X,Y+H,R);x.arcTo(X,Y+H,X,Y,R);x.arcTo(X,Y,X+W,Y,R);x.closePath();}
+$('save').addEventListener('click',function(){
+  if(!cur)return;var W=1080,H=1500,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d'),F="'Bricolage Grotesque',system-ui,sans-serif";
+  x.fillStyle='#FFF7F0';x.fillRect(0,0,W,H);
+  var X=60,Y=60,BW=W-120,BH=H-120;x.save();rr(x,X,Y,BW,BH,60);x.clip();
+  x.fillStyle='#ffffff';x.fillRect(X,Y,BW,BH);x.fillStyle='#2E150B';x.fillRect(X,Y,BW,250);
+  var lg=$('logo');try{if(lg.naturalWidth){var lw=250,lh=lw*lg.naturalHeight/lg.naturalWidth;x.drawImage(lg,X+50,Y+125-lh/2,lw,lh);}}catch(e){}
+  x.textAlign='right';x.fillStyle='#FFC24B';x.font='800 50px '+F;x.fillText(cur.ed?'EDUCATOR ID':'STUDENT ID',X+BW-50,Y+120);
+  x.fillStyle='#FFF7F0';x.font='600 30px '+F;x.fillText('DPOR-licensed school · Norfolk, VA',X+BW-50,Y+175);
+  x.textAlign='left';x.fillStyle='#2E150B';var fs=84;x.font='800 '+fs+'px '+F;while(x.measureText(cur.name).width>BW-100&&fs>40){fs-=4;x.font='800 '+fs+'px '+F;}
+  x.fillText(cur.name,X+50,Y+380);x.fillStyle='#8A4A2C';x.font='600 42px '+F;x.fillText(cur.program,X+50,Y+445);
+  var qs=440,qx=X+50,qy=Y+520;x.fillStyle='#fff';x.fillRect(qx,qy,qs,qs);
+  var qc=$('qr').querySelector('canvas'),qi=$('qr').querySelector('img');try{x.drawImage((qc&&qc.width)?qc:qi,qx+10,qy+10,qs-20,qs-20);}catch(e){}
+  x.strokeStyle='#E7D3C6';x.lineWidth=4;x.strokeRect(qx,qy,qs,qs);
+  var tx=qx+qs+50,three=!!(cur.lic&&cur.license_exp),y1=three?50:90,y2=three?195:270,y3=340;x.fillStyle='#8A4A2C';x.font='800 30px '+F;x.fillText(cur.lic?'DPOR LICENSE NO.':'ID NUMBER',tx,qy+y1);if(three)x.fillText('LICENSE EXPIRES',tx,qy+y2);x.fillText('VALID THROUGH',tx,qy+(three?y3:y2));
+  x.fillStyle='#2E150B';var nf=50,nv=cur.lic?cur.license:cur.id;x.font='800 '+nf+'px '+F;while(x.measureText(nv).width>BW-qs-150&&nf>30){nf-=2;x.font='800 '+nf+'px '+F;}x.fillText(nv,tx,qy+y1+62);x.font='800 44px '+F;if(three)x.fillText(fmt(cur.license_exp),tx,qy+y2+60);x.fillText(fmt(cur.valid),tx,qy+(three?y3:y2)+62);
+  var ok=cur.status==='active';x.fillStyle=ok?'#1F7A4D':'#8A2F46';x.fillRect(X,Y+BH-230,BW,230);
+  x.fillStyle='#fff';x.font='800 46px '+F;x.fillText(ok?('Active '+(cur.ed?'educator':'student')+' · valid with photo ID'):'Not currently active',X+50,Y+BH-130);
+  x.font='600 30px '+F;x.fillText('Scan the code to verify · The Nail Juice Academy',X+50,Y+BH-70);
+  x.restore();x.strokeStyle='#2E150B';x.lineWidth=6;rr(x,X,Y,BW,BH,60);x.stroke();
+  c.toBlob(function(b){if(!b)return;var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=cur.ed?'TNJA-Educator-ID.png':'TNJA-Student-ID.png';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},4000);},'image/png');
+});
+})();
+</script>
+</body></html>

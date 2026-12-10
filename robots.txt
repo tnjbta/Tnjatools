@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /admin.html
+Disallow: /email.html
+Disallow: /claim.html
+Disallow: /welcome-tv.html
+
+Sitemap: https://thenailjuiceacademy.com/sitemap.xml

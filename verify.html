@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Student Verification | The Nail Juice Academy&#174;</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="favicon-48.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#2E150B">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Bricolage Grotesque',system-ui,sans-serif;color:#2E150B;background:#FFF7F0;line-height:1.45}
+main{max-width:430px;margin:0 auto;padding:26px 20px 30px;display:flex;flex-direction:column;gap:16px}
+.top{display:flex;align-items:center;gap:12px}
+.top img{width:76px;height:auto;display:block}
+.kick{font-size:12px;font-weight:800;letter-spacing:2px;color:#8A4A2C}
+.url{font-size:13px;color:#5C3A2A}
+.res{border-radius:22px;color:#fff;padding:22px 20px;background:#5C3A2A}
+.res.ok{background:#1F7A4D}.res.bad{background:#8A2F46}.res.old{background:#8A4A2C}
+.res h1{font-size:26px;font-weight:800;line-height:1.1;margin-bottom:8px}
+.res p{font-size:15px}
+.rows{border-radius:22px;background:#fff;border:1.5px solid #E7D3C6;padding:6px 20px}
+.rows div{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid #F0E2D8}
+.rows div:last-child{border-bottom:0}
+.rows span{font-size:13px;font-weight:600;color:#8A4A2C}
+.rows b{font-size:15px;font-weight:800;text-align:right;overflow-wrap:anywhere}
+.box{border-radius:16px;background:#FCE9DD;padding:14px 16px;font-size:13.5px}
+footer{max-width:430px;margin:0 auto;font-size:12.5px;color:#5C3A2A;padding:0 20px 30px}
+footer a{color:#9A3412;font-weight:800}
+</style></head>
+<body>
+<main>
+  <div class="top"><img src="tnja-logo.png" alt="The Nail Juice Academy"><div><div class="kick" id="kick">TNJA ID VERIFICATION</div><div class="url">thenailjuiceacademy.com</div></div></div>
+  <div class="res" id="res" role="status"><h1 id="rh">Checking…</h1><p id="rp">One moment.</p></div>
+  <div class="rows" id="rows" hidden>
+    <div><span>Name</span><b id="n"></b></div>
+    <div><span id="pl">Program</span><b id="p"></b></div>
+    <div><span id="idl">ID number</span><b id="idn"></b></div>
+    <div id="lxw" hidden><span>License expires</span><b id="lx"></b></div>
+    <div><span>Valid through</span><b id="vt"></b></div>
+  </div>
+  <p class="box" id="note" hidden><b>Please check a photo ID.</b> <span id="nt">This page confirms enrollment only.</span> It does not show a photo, birth date or contact details.</p>
+</main>
+<footer>The Nail Juice Academy&#174; · Virginia DPOR-licensed nail school<br>2715 Monticello Ave., Suite D, Norfolk, VA 23517<br><a href="index.html">thenailjuiceacademy.com</a></footer>
+<script src="tnja-community.js"></script>
+<script>
+(function(){
+var C=window.TNJA_SB,$=function(i){return document.getElementById(i);};
+var code=(new URLSearchParams(location.search).get('v')||'').trim();
+function fmt(d){var a=String(d||'').split('-');if(a.length<3)return String(d||'');return new Date(+a[0],+a[1]-1,+a[2]).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});}
+function res(cls,h,p){$('res').className='res '+cls;$('rh').textContent=h;$('rp').textContent=p;}
+function show(r){
+  var st=r&&r.status;
+  var ed=r&&r.role==='educator';
+  if(!r||st==='not_found'){res('bad','Not found','We have no TNJA ID with this code. It may have been mistyped, or it is not a real TNJA ID.');return;}
+  $('rows').hidden=false;$('kick').textContent=ed?'EDUCATOR VERIFICATION':'STUDENT VERIFICATION';$('pl').textContent=ed?'Role':'Program';if(ed)$('nt').textContent='This page confirms this person is an educator at The Nail Juice Academy.';$('n').textContent=r.name;$('p').textContent=r.program;var lic=ed&&r.license;$('idl').textContent=lic?'DPOR license no.':'ID number';$('idn').textContent=lic?r.license:r.id;$('lxw').hidden=!(lic&&r.license_exp);$('lx').textContent=r.license_exp?fmt(r.license_exp):'';$('vt').textContent=fmt(r.valid);
+  if(st==='active'){res('ok',ed?'✓ Active educator':'✓ Active student','This ID was issued by The Nail Juice Academy and is currently valid.');$('note').hidden=false;}
+  else if(st==='expired'){res('old','Expired','This ID was issued by The Nail Juice Academy, but it is past its valid-through date.');}
+  else{res('bad','No longer active','This ID was issued by The Nail Juice Academy and has been turned off.');}
+}
+if(!C.ready){show({status:'active',name:'Sample Student',program:'Nail Technology Program',id:'TNJA-27-0142',valid:'2027-04-30'});$('rp').textContent='Preview: this is a sample. Real results appear once the database is connected.';}
+else if(!code){res('','No code','Scan the code on a TNJA ID to check it.');}
+else{C.rpc('student_verify',{p_code:code}).then(show,function(e){res('','Try again',e.message);});}
+})();
+</script>
+</body></html>
