@@ -59,6 +59,52 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--coral)}
 #printcard{display:none}
 #printcard h1{font-family:'Bricolage Grotesque',sans-serif;font-size:44px}
 #printcard img,#printcard canvas{width:340px!important;height:340px!important}
+
+.dueban{display:flex;align-items:center;gap:12px;background:linear-gradient(120deg,#3A1626,#8A2F46 55%,#E8552E);color:#fff;border-radius:18px;padding:14px 16px;margin-bottom:18px;box-shadow:0 10px 24px rgba(138,47,70,.25)}
+.dueban .dn{font-family:'Bricolage Grotesque',sans-serif;font-size:30px;font-weight:800;color:#FFC24B;line-height:1}
+.dueban b{display:block;font-size:16px}.dueban span{font-size:13px;color:#FFE1CF}
+.dueban a{margin-left:auto;color:#fff;font-weight:800;font-size:13px;border:2px solid #fff;border-radius:999px;padding:6px 12px;text-decoration:none;white-space:nowrap}
+.todohead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.todohead h2{margin:0}
+.seg{display:flex;background:#fff;border:2px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;font:inherit;font-weight:800;font-size:12.5px;padding:5px 12px;border-radius:999px;color:var(--espresso);cursor:pointer}
+.seg button.on{background:var(--coral);color:#fff}
+.grp{font-size:11.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted);margin:16px 0 8px;display:flex;align-items:center;gap:8px}
+.grp i{flex:1;height:2px;background:var(--line)}
+.grp.hot{color:#C0392B}
+.td{display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:16px;padding:12px 14px;margin-bottom:8px;border:2px solid transparent}
+.td.today{border-color:#FFB48F;background:#FFF8F3}
+.td.late{border-color:#F5B7B1;background:#FFF5F4}
+.td .ck{flex:0 0 26px;width:26px;height:26px;border-radius:50%;border:2.5px solid #F2B28F;background:#fff;cursor:pointer;padding:0;color:#fff;font-size:14px;font-weight:800;line-height:1}
+.td .ck.done{background:#2e7d4f;border-color:#2e7d4f}
+.td .tb{flex:1;min-width:0}
+.td .tt{font-weight:800;font-size:15px;color:var(--ink);line-height:1.3;word-break:break-word}
+.td.isdone .tt{text-decoration:line-through;color:#B89B8C}
+.td .tm{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:5px;font-size:12.5px;color:var(--muted);font-weight:700}
+.td .dd{color:var(--deep)}.td .dd.red{color:#C0392B}
+.tag{font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 8px;letter-spacing:.3px;background:#F1E6DE;color:var(--espresso)}
+.t-Website{background:#FFE9DC;color:#C2451F}.t-Studio{background:#E6F2EA;color:#2e7d4f}.t-Students{background:#FDE7F0;color:#B0306A}.t-Audit{background:#EEE7FB;color:#5B3FA6}.t-Marketing{background:#FFF3CC;color:#8A6500}
+.td .tn{font-size:13px;color:var(--espresso);margin-top:6px;background:#FFF5EE;border-radius:10px;padding:6px 9px;white-space:pre-wrap;word-break:break-word}
+.td .ted{border:0;background:none;font-size:15px;opacity:.6;cursor:pointer;padding:2px 4px}
+.tmore{display:block;margin:4px auto 0;border:0;background:none;font:inherit;font-weight:800;font-size:13px;color:var(--deep);cursor:pointer;text-decoration:underline}
+.tempty{background:#fff;border-radius:14px;padding:14px;text-align:center;color:var(--muted);font-weight:700}
+.cal{background:#fff;border-radius:16px;padding:12px;margin-top:10px}
+.cal .ch{display:flex;justify-content:space-between;align-items:center;font-weight:800;margin-bottom:8px;font-family:'Bricolage Grotesque',sans-serif;font-size:16px}
+.cal .ch button{border:2px solid var(--line);background:var(--cream);border-radius:999px;width:32px;height:32px;font-weight:800;color:var(--espresso);cursor:pointer}
+.cal .cg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal .wd{font-size:11px;font-weight:800;color:var(--muted)}
+.cal .day{position:relative;padding:8px 0 12px;border-radius:10px;font-size:13.5px;font-weight:700;color:var(--espresso);border:0;background:none;font-family:inherit;cursor:pointer}
+.cal .day.o{opacity:.3}
+.cal .day.now{background:var(--ink);color:#FFC24B}
+.cal .day.has:after{content:"";position:absolute;left:50%;bottom:4px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--coral)}
+.cal .day.sel{outline:2.5px solid var(--coral);outline-offset:-2px}
+.addf{background:#fff;border-radius:16px;padding:12px 14px;margin-top:16px}
+.addf h3{font-family:'Bricolage Grotesque',sans-serif;font-size:16px}
+.addf .row3{display:flex;gap:10px;flex-wrap:wrap}.addf .row3>*{flex:1 1 150px}
+.addf .fbtns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.addf .ghost{background:#fff;color:var(--espresso);border:2px solid var(--line)}
+.addf .del{background:#fff;color:#C0392B;border:2px solid #F5B7B1}
+.addf .del.arm{background:#C0392B;color:#fff;border-color:#C0392B}
 </style></head><body>
 <header><b>✦ TNJA Admin</b><button id="out" hidden>Sign out</button></header>
 <main>
@@ -73,6 +119,31 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--coral)}
   </div>
 
   <div id="app" hidden>
+
+    <div class="dueban" id="dueban" hidden><div class="dn" id="dueN">0</div><div><b id="dueT">things due this week</b><span id="dueS"></span></div><a href="#todo">see list</a></div>
+
+    <div class="card" id="todo">
+      <div class="todohead"><h2>📋 To-do &amp; reminders</h2><div class="seg" role="tablist"><button type="button" id="tvList" class="on">List</button><button type="button" id="tvCal">Calendar</button></div></div>
+      <div id="tdList"><p class="tip">Loading…</p></div>
+      <div id="tdCal" hidden>
+        <div class="cal"><div class="ch"><button type="button" id="cPrev" aria-label="Previous month">&lsaquo;</button><span id="cTitle"></span><button type="button" id="cNext" aria-label="Next month">&rsaquo;</button></div><div class="cg" id="cGrid"></div></div>
+        <div id="cDay"></div>
+      </div>
+      <form class="addf" id="tf" novalidate>
+        <h3 id="tfH">＋ Add a to-do</h3>
+        <label for="tTitle">What needs doing?</label><input id="tTitle" maxlength="160" placeholder="e.g. Renew the wax school application">
+        <div class="row3">
+          <div><label for="tDue">Due date</label><input id="tDue" type="date"></div>
+          <div><label for="tCat">Category</label><select id="tCat"><option>Website</option><option>Studio</option><option>Students</option><option>Audit</option><option>Marketing</option><option>Other</option></select></div>
+          <div><label for="tRep">Repeats</label><select id="tRep"><option value="none">Doesn&rsquo;t repeat</option><option value="week">Every week</option><option value="month">Every month</option><option value="quarter">Every 3 months</option><option value="year">Every year</option></select></div>
+        </div>
+        <label for="tNote">Note (optional)</label><textarea id="tNote" rows="2" maxlength="600" placeholder="Anything you&rsquo;ll want to remember"></textarea>
+        <label class="chk" style="margin-top:12px"><input type="checkbox" id="tEmail"> Email me a reminder the morning it&rsquo;s due</label>
+        <div class="fbtns"><button class="btn" type="submit" id="tSave">Add to my list</button><button class="btn ghost" type="button" id="tCancel" hidden>Cancel</button><button class="btn del" type="button" id="tDel" hidden>Delete</button></div>
+        <p class="msg" id="tmsg" role="status"></p>
+        <p class="tip">Reminder emails go to the inbox that gets your new-post alerts, at about 7am.</p>
+      </form>
+    </div>
     <div class="card">
       <h2>At a glance</h2>
       <div class="stats" id="stats"></div>
@@ -202,13 +273,96 @@ $('lf').addEventListener('submit',function(e){e.preventDefault();$('lmsg').textC
     if(r.error){$('lmsg').textContent='Email or password didn’t match.';$('lmsg').className='msg err';return;}enter();});});
 $('out').addEventListener('click',function(){sb.auth.signOut().then(function(){location.reload();});});
 
+
+// ---- to-do & reminders ----
+var TD={all:[],view:'list',more:false,edit:null,cm:null,sel:null};
+function dParse(d){var a=String(d||'').split('-');return a.length===3?new Date(+a[0],+a[1]-1,+a[2]):null;}
+function dKey(dt){return dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');}
+function dLong(d){var x=dParse(d);return x?x.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}):'';}
+function today0(){var n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate());}
+function daysTo(d){return Math.round((dParse(d)-today0())/864e5);}
+var REP={week:'every week',month:'every month',quarter:'every 3 months',year:'every year'};
+function tdRow(t){
+  var n=daysTo(t.due),cls='td',dl;
+  if(t.done){cls+=' isdone';dl='<span>Finished '+esc(new Date(t.done).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}))+'</span>';}
+  else if(n<0){cls+=' late';dl='<span class="dd red">Overdue · was due '+esc(dLong(t.due))+'</span>';}
+  else if(n===0){cls+=' today';dl='<span class="dd red">Due today</span>';}
+  else if(n===1){dl='<span class="dd">Due tomorrow</span>';}
+  else dl='<span class="dd">Due '+esc(dLong(t.due))+'</span>';
+  return '<div class="'+cls+'"><button type="button" class="ck'+(t.done?' done':'')+'" data-tdck="'+esc(t.id)+'" aria-label="'+(t.done?'Mark not done':'Mark done')+': '+esc(t.title)+'">'+(t.done?'✓':'')+'</button>'
+    +'<div class="tb"><div class="tt">'+esc(t.title)+'</div><div class="tm">'+dl+'<span class="tag t-'+esc(t.category)+'">'+esc(t.category)+'</span>'
+    +(REP[t.repeats]?'<span>🔁 '+REP[t.repeats]+'</span>':'')+(t.email&&!t.done?'<span>🔔 email reminder</span>':'')+'</div>'
+    +(t.note?'<div class="tn">'+esc(t.note)+'</div>':'')+'</div>'
+    +(t.done?'':'<button type="button" class="ted" data-tded="'+esc(t.id)+'" aria-label="Edit: '+esc(t.title)+'">✏️</button>')+'</div>';
+}
+function grp(label,rows,hot){return rows.length?'<div class="grp'+(hot?' hot':'')+'">'+label+' <i></i></div>'+rows.map(tdRow).join(''):'';}
+function tdRender(){
+  var open=TD.all.filter(function(t){return !t.done;}),done=TD.all.filter(function(t){return t.done;});
+  var late=open.filter(function(t){return daysTo(t.due)<0;}),tod=open.filter(function(t){return daysTo(t.due)===0;}),
+      wk=open.filter(function(t){var n=daysTo(t.due);return n>0&&n<=7;}),up=open.filter(function(t){return daysTo(t.due)>7;});
+  var LIM=6,upShow=TD.more?up:up.slice(0,LIM);
+  var h=grp('Overdue',late,1)+grp('Today',tod,1)+grp('This week',wk)+grp('Coming up',upShow);
+  if(up.length>LIM)h+='<button type="button" class="tmore" id="tMore">'+(TD.more?'show less ▴':'show '+(up.length-LIM)+' more ▾')+'</button>';
+  if(!open.length)h='<p class="tempty">Nothing on your list. Add something below. 🌱</p>';
+  if(done.length)h+='<div class="grp">Done <i></i></div>'+done.slice(0,TD.more?50:3).map(tdRow).join('');
+  $('tdList').innerHTML=h;
+  var soon=late.length+tod.length+wk.length;
+  $('dueban').hidden=!soon;
+  if(soon){$('dueN').textContent=soon;$('dueT').textContent=soon===1?'thing due this week':'things due this week';
+    var nx=(late[0]||tod[0]||wk[0]);$('dueS').textContent='Next up: '+nx.title+' ('+(daysTo(nx.due)<0?'overdue':daysTo(nx.due)===0?'today':dLong(nx.due))+')';}
+  var st=$('stTodo');if(st)st.querySelector('b').textContent=soon;
+  calRender();
+}
+function calRender(){
+  if(!TD.cm){var t=today0();TD.cm=new Date(t.getFullYear(),t.getMonth(),1);}
+  var y=TD.cm.getFullYear(),m=TD.cm.getMonth(),first=new Date(y,m,1).getDay(),dim=new Date(y,m+1,0).getDate(),tk=dKey(today0());
+  $('cTitle').textContent=TD.cm.toLocaleDateString('en-US',{month:'long',year:'numeric'});
+  var has={};TD.all.forEach(function(t){if(!t.done)has[t.due]=1;});
+  var h=['S','M','T','W','T','F','S'].map(function(d){return '<div class="wd" aria-hidden="true">'+d+'</div>';}).join('');
+  for(var i=0;i<first;i++)h+='<div></div>';
+  for(var d=1;d<=dim;d++){var k=dKey(new Date(y,m,d));
+    h+='<button type="button" class="day'+(k===tk?' now':'')+(has[k]?' has':'')+(k===TD.sel?' sel':'')+'" data-day="'+k+'" aria-label="'+esc(dLong(k))+(has[k]?', has to-dos':'')+'">'+d+'</button>';}
+  $('cGrid').innerHTML=h;
+  if(TD.sel){var items=TD.all.filter(function(t){return t.due===TD.sel&&!t.done;});
+    $('cDay').innerHTML='<div class="grp">'+esc(dLong(TD.sel))+' <i></i></div>'+(items.length?items.map(tdRow).join(''):'<p class="tempty">Nothing due. The form below is set to this day.</p>');}
+  else $('cDay').innerHTML='<p class="tip">Tap any day to see what&rsquo;s due, or to add something on that date.</p>';
+}
+function todoLoad(){return call('admin_todos').then(function(r){TD.all=r||[];tdRender();}).catch(function(e){$('tdList').innerHTML='<p class="msg err">'+esc(e.message)+'</p>';});}
+function tdFormReset(){TD.edit=null;$('tf').reset();$('tfH').textContent='＋ Add a to-do';$('tSave').textContent='Add to my list';$('tCancel').hidden=true;$('tDel').hidden=true;$('tDel').classList.remove('arm');$('tDel').textContent='Delete';if(TD.sel)$('tDue').value=TD.sel;}
+function tdEdit(id){var t=TD.all.filter(function(x){return x.id===id;})[0];if(!t)return;TD.edit=id;
+  $('tTitle').value=t.title;$('tDue').value=t.due;$('tCat').value=t.category;if($('tCat').value!==t.category)$('tCat').value='Other';$('tRep').value=t.repeats;$('tNote').value=t.note||'';$('tEmail').checked=!!t.email;
+  $('tfH').textContent='✏️ Edit to-do';$('tSave').textContent='Save changes';$('tCancel').hidden=false;$('tDel').hidden=false;$('tmsg').textContent='';
+  $('tf').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){$('tTitle').focus();},350);}
+function tdClick(e){var b=e.target.closest('button');if(!b)return;
+  if(b.dataset.tdck){var id=b.dataset.tdck,t=TD.all.filter(function(x){return x.id===id;})[0];if(!t)return;b.disabled=true;
+    call('admin_todo_done',{p_id:id,p_done:!t.done}).then(todoLoad).catch(function(err){b.disabled=false;$('tmsg').textContent=err.message;$('tmsg').className='msg err';});}
+  else if(b.dataset.tded)tdEdit(b.dataset.tded);
+  else if(b.id==='tMore'){TD.more=!TD.more;tdRender();}
+  else if(b.dataset.day){TD.sel=b.dataset.day;calRender();if(!TD.edit)$('tDue').value=TD.sel;}}
+$('tdList').addEventListener('click',tdClick);$('cDay').addEventListener('click',tdClick);$('cGrid').addEventListener('click',tdClick);
+$('tvList').addEventListener('click',function(){TD.view='list';$('tvList').classList.add('on');$('tvCal').classList.remove('on');$('tdList').hidden=false;$('tdCal').hidden=true;});
+$('tvCal').addEventListener('click',function(){TD.view='cal';$('tvCal').classList.add('on');$('tvList').classList.remove('on');$('tdList').hidden=true;$('tdCal').hidden=false;calRender();});
+$('cPrev').addEventListener('click',function(){TD.cm=new Date(TD.cm.getFullYear(),TD.cm.getMonth()-1,1);calRender();});
+$('cNext').addEventListener('click',function(){TD.cm=new Date(TD.cm.getFullYear(),TD.cm.getMonth()+1,1);calRender();});
+$('tCancel').addEventListener('click',function(){tdFormReset();$('tmsg').textContent='';});
+$('tDel').addEventListener('click',function(){var b=$('tDel');if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='Tap again to delete';setTimeout(function(){b.classList.remove('arm');b.textContent='Delete';},4000);return;}
+  b.disabled=true;call('admin_todo_delete',{p_id:TD.edit}).then(function(){b.disabled=false;tdFormReset();$('tmsg').textContent='Deleted.';$('tmsg').className='msg ok';return todoLoad();}).catch(function(err){b.disabled=false;$('tmsg').textContent=err.message;$('tmsg').className='msg err';});});
+$('tf').addEventListener('submit',function(e){e.preventDefault();
+  if(!$('tTitle').value.trim()){$('tmsg').textContent='Please say what needs doing.';$('tmsg').className='msg err';return;}
+  if(!$('tDue').value){$('tmsg').textContent='Please pick a due date.';$('tmsg').className='msg err';return;}
+  var was=TD.edit;$('tSave').disabled=true;$('tmsg').textContent='Saving…';$('tmsg').className='msg';
+  call('admin_todo_save',{p_id:TD.edit,p_title:$('tTitle').value,p_due:$('tDue').value,p_category:$('tCat').value,p_repeats:$('tRep').value,p_note:$('tNote').value,p_email:$('tEmail').checked})
+  .then(function(){$('tSave').disabled=false;tdFormReset();$('tmsg').textContent=was?'Saved ✓':'Added ✓';$('tmsg').className='msg ok';return todoLoad();})
+  .catch(function(err){$('tSave').disabled=false;$('tmsg').textContent=err.message;$('tmsg').className='msg err';});});
 function refresh(){
+  if(!refresh.todo){refresh.todo=1;todoLoad();}
   if(!refresh.ids){refresh.ids=1;idLoad();}
   if(!refresh.roster){refresh.roster=1;call('admin_roster').then(function(r){$('rs').value=(r.students||[]).join('\n');$('ri').value=(r.instructors||[]).join('\n');$('rc').value=r.code||'';}).catch(function(){});}
   call('admin_stats').then(function(s){
     $('stats').innerHTML=[['posts','Posts'],['replies','Replies'],['hidden','Hidden'],['subscribers','Subscribers'],['pending','Unconfirmed'],['alerts','Reply alerts on']]
       .map(function(k){return '<div class="stat"><b>'+(s[k[0]]||0)+'</b><span>'+k[1]+'</span></div>';}).join('');
     return call('admin_member_stats').then(function(m){
+      $('stats').insertAdjacentHTML('afterbegin','<div class="stat" id="stTodo"><b>0</b><span>To-dos this week</span></div>');tdRender();
       $('stats').insertAdjacentHTML('beforeend',[['members','Members'],['badges','Badges earned']]
         .map(function(k){return '<div class="stat"><b>'+(m[k[0]]||0)+'</b><span>'+k[1]+'</span></div>';}).join(''));
     });
