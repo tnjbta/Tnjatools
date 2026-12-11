@@ -63,7 +63,12 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--coral)}
 .dueban{display:flex;align-items:center;gap:12px;background:linear-gradient(120deg,#3A1626,#8A2F46 55%,#E8552E);color:#fff;border-radius:18px;padding:14px 16px;margin-bottom:18px;box-shadow:0 10px 24px rgba(138,47,70,.25)}
 .dueban .dn{font-family:'Bricolage Grotesque',sans-serif;font-size:30px;font-weight:800;color:#FFC24B;line-height:1}
 .dueban b{display:block;font-size:16px}.dueban span{font-size:13px;color:#FFE1CF}
-.dueban a{margin-left:auto;color:#fff;font-weight:800;font-size:13px;border:2px solid #fff;border-radius:999px;padding:6px 12px;text-decoration:none;white-space:nowrap}
+.dueban .dbtn{margin-left:auto;color:#fff;background:none;font:inherit;font-weight:800;font-size:13px;border:2px solid #fff;border-radius:999px;padding:6px 12px;white-space:nowrap;cursor:pointer}
+.todotog{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.todotog .tth{font-family:'Bricolage Grotesque',sans-serif;font-size:18px;font-weight:800}
+.todotog .tts{margin-left:auto;font-size:12.5px;font-weight:800;color:var(--muted);text-align:right}
+.todotog .ttc{flex:0 0 32px;height:32px;border-radius:50%;background:var(--coral);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;transition:transform .2s}
+.todotog[aria-expanded="true"] .ttc{transform:rotate(180deg)}
 .todohead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:4px}
 .todohead h2{margin:0}
 .seg{display:flex;background:#fff;border:2px solid var(--line);border-radius:999px;padding:3px}
@@ -105,6 +110,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--coral)}
 .addf .ghost{background:#fff;color:var(--espresso);border:2px solid var(--line)}
 .addf .del{background:#fff;color:#C0392B;border:2px solid #F5B7B1}
 .addf .del.arm{background:#C0392B;color:#fff;border-color:#C0392B}
+[hidden]{display:none!important}
 </style></head><body>
 <header><b>✦ TNJA Admin</b><button id="out" hidden>Sign out</button></header>
 <main>
@@ -120,10 +126,12 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--coral)}
 
   <div id="app" hidden>
 
-    <div class="dueban" id="dueban" hidden><div class="dn" id="dueN">0</div><div><b id="dueT">things due this week</b><span id="dueS"></span></div><a href="#todo">see list</a></div>
+    <div class="dueban" id="dueban" hidden><div class="dn" id="dueN">0</div><div><b id="dueT">things due this week</b><span id="dueS"></span></div><button type="button" class="dbtn" id="dueOpen" aria-controls="tdBody" aria-expanded="false">see list ▾</button></div>
 
     <div class="card" id="todo">
-      <div class="todohead"><h2>📋 To-do &amp; reminders</h2><div class="seg" role="tablist"><button type="button" id="tvList" class="on">List</button><button type="button" id="tvCal">Calendar</button></div></div>
+      <button type="button" class="todotog" id="tdTog" aria-controls="tdBody" aria-expanded="false"><span class="tth">📋 To-do &amp; reminders</span><span class="tts" id="tdSum">Loading…</span><span class="ttc" id="tdCar" aria-hidden="true">▾</span></button>
+      <div id="tdBody" hidden>
+      <div class="todohead" style="margin-top:12px"><span></span><div class="seg" role="tablist"><button type="button" id="tvList" class="on">List</button><button type="button" id="tvCal">Calendar</button></div></div>
       <div id="tdList"><p class="tip">Loading…</p></div>
       <div id="tdCal" hidden>
         <div class="cal"><div class="ch"><button type="button" id="cPrev" aria-label="Previous month">&lsaquo;</button><span id="cTitle"></span><button type="button" id="cNext" aria-label="Next month">&rsaquo;</button></div><div class="cg" id="cGrid"></div></div>
@@ -143,6 +151,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--coral)}
         <p class="msg" id="tmsg" role="status"></p>
         <p class="tip">Reminder emails go to the inbox that gets your new-post alerts, at about 7am.</p>
       </form>
+      </div>
     </div>
     <div class="card">
       <h2>At a glance</h2>
@@ -311,6 +320,7 @@ function tdRender(){
   if(soon){$('dueN').textContent=soon;$('dueT').textContent=soon===1?'thing due this week':'things due this week';
     var nx=(late[0]||tod[0]||wk[0]);$('dueS').textContent='Next up: '+nx.title+' ('+(daysTo(nx.due)<0?'overdue':daysTo(nx.due)===0?'today':dLong(nx.due))+')';}
   var st=$('stTodo');if(st)st.querySelector('b').textContent=soon;
+  $('tdSum').textContent=open.length?(soon?soon+' due this week · ':'')+open.length+' open':'all clear';
   calRender();
 }
 function calRender(){
@@ -339,6 +349,9 @@ function tdClick(e){var b=e.target.closest('button');if(!b)return;
   else if(b.dataset.tded)tdEdit(b.dataset.tded);
   else if(b.id==='tMore'){TD.more=!TD.more;tdRender();}
   else if(b.dataset.day){TD.sel=b.dataset.day;calRender();if(!TD.edit)$('tDue').value=TD.sel;}}
+function tdOpen(on,scroll){$('tdBody').hidden=!on;$('tdTog').setAttribute('aria-expanded',on?'true':'false');$('dueOpen').setAttribute('aria-expanded',on?'true':'false');$('dueOpen').textContent=on?'hide list ▴':'see list ▾';if(on&&scroll)$('todo').scrollIntoView({behavior:'smooth',block:'start'});}
+$('tdTog').addEventListener('click',function(){tdOpen($('tdBody').hidden,false);});
+$('dueOpen').addEventListener('click',function(){tdOpen($('tdBody').hidden,true);});
 $('tdList').addEventListener('click',tdClick);$('cDay').addEventListener('click',tdClick);$('cGrid').addEventListener('click',tdClick);
 $('tvList').addEventListener('click',function(){TD.view='list';$('tvList').classList.add('on');$('tvCal').classList.remove('on');$('tdList').hidden=false;$('tdCal').hidden=true;});
 $('tvCal').addEventListener('click',function(){TD.view='cal';$('tvCal').classList.add('on');$('tvList').classList.remove('on');$('tdList').hidden=true;$('tdCal').hidden=false;calRender();});
