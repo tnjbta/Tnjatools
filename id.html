@@ -38,6 +38,7 @@ h1{font-size:26px;font-weight:800}
 .box{border-radius:18px;background:#FCE9DD;padding:16px 18px;font-size:15px}
 footer{text-align:center;font-size:12.5px;color:#5C3A2A;padding:0 20px 30px}
 footer a{color:#9A3412;font-weight:800}
+[hidden]{display:none!important}
 </style></head>
 <body>
 <main>
@@ -45,13 +46,13 @@ footer a{color:#9A3412;font-weight:800}
   <p class="box" id="msg" role="status">Loading your ID…</p>
   <div id="view" hidden>
     <div class="badge" id="badge">
-      <div class="btop"><img id="logo" src="tnja-logo.png" alt="The Nail Juice Academy"><div class="r"><div class="t" id="kind">STUDENT ID</div><div class="s">DPOR-licensed school · Norfolk, VA</div></div></div>
+      <div class="btop"><img id="logo" src="tnja-logo.png" alt="The Nail Juice Academy"><div class="r"><div class="t" id="kind">STUDENT ID</div><div class="s">VA DPOR School Lic. #1209005253</div></div></div>
       <div class="who"><div class="n" id="n"></div><div class="p" id="p"></div></div>
       <div class="mid"><div id="qr" role="img" aria-label="Code that opens the verification page for this ID"></div>
         <div class="f"><div><small id="idl">ID NUMBER</small><b id="idn"></b></div><div id="lxw" hidden><small>LICENSE EXPIRES</small><b id="lx"></b></div><div><small>VALID THROUGH</small><b id="vt"></b></div></div></div>
       <div class="strip" id="strip"></div>
     </div>
-    <p class="note" style="margin-top:16px">Issued by The Nail Juice Academy. Anyone can scan the code to confirm it&rsquo;s real. Bring a photo ID when you use it. Keep this link private: it&rsquo;s yours.</p>
+    <p class="note" style="margin-top:16px">This ID is issued by The Nail Juice Academy&#174; to the person named above. It is personal and non-transferable, and it remains the property of The Nail Juice Academy. This link is for the ID holder only. Do not share, copy, alter or post it. Verification is available only through the QR code, which opens our official verification page, or by contacting us at <span style="white-space:nowrap">757-820-8652</span> or support@thenailjuiceacademy.com. Present this ID with a government-issued photo ID. The Nail Juice Academy may deactivate it at any time, including on withdrawal, completion or misuse.</p>
     <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">
       <button class="btn" id="save" type="button">Save ID to my photos</button>
       <a class="btn g" id="see" href="verify.html">See what a store sees</a>
@@ -91,7 +92,7 @@ $('save').addEventListener('click',function(){
   x.fillStyle='#ffffff';x.fillRect(X,Y,BW,BH);x.fillStyle='#2E150B';x.fillRect(X,Y,BW,250);
   var lg=$('logo');try{if(lg.naturalWidth){var lw=250,lh=lw*lg.naturalHeight/lg.naturalWidth;x.drawImage(lg,X+50,Y+125-lh/2,lw,lh);}}catch(e){}
   x.textAlign='right';x.fillStyle='#FFC24B';x.font='800 50px '+F;x.fillText(cur.ed?'EDUCATOR ID':'STUDENT ID',X+BW-50,Y+120);
-  x.fillStyle='#FFF7F0';x.font='600 30px '+F;x.fillText('DPOR-licensed school · Norfolk, VA',X+BW-50,Y+175);
+  x.fillStyle='#FFF7F0';x.font='600 30px '+F;x.fillText('VA DPOR School Lic. #1209005253',X+BW-50,Y+175);
   x.textAlign='left';x.fillStyle='#2E150B';var fs=84;x.font='800 '+fs+'px '+F;while(x.measureText(cur.name).width>BW-100&&fs>40){fs-=4;x.font='800 '+fs+'px '+F;}
   x.fillText(cur.name,X+50,Y+380);x.fillStyle='#8A4A2C';x.font='600 42px '+F;x.fillText(cur.program,X+50,Y+445);
   var qs=440,qx=X+50,qy=Y+520;x.fillStyle='#fff';x.fillRect(qx,qy,qs,qs);
@@ -100,8 +101,8 @@ $('save').addEventListener('click',function(){
   var tx=qx+qs+50,three=!!(cur.lic&&cur.license_exp),y1=three?50:90,y2=three?195:270,y3=340;x.fillStyle='#8A4A2C';x.font='800 30px '+F;x.fillText(cur.lic?'DPOR LICENSE NO.':'ID NUMBER',tx,qy+y1);if(three)x.fillText('LICENSE EXPIRES',tx,qy+y2);x.fillText('VALID THROUGH',tx,qy+(three?y3:y2));
   x.fillStyle='#2E150B';var nf=50,nv=cur.lic?cur.license:cur.id;x.font='800 '+nf+'px '+F;while(x.measureText(nv).width>BW-qs-150&&nf>30){nf-=2;x.font='800 '+nf+'px '+F;}x.fillText(nv,tx,qy+y1+62);x.font='800 44px '+F;if(three)x.fillText(fmt(cur.license_exp),tx,qy+y2+60);x.fillText(fmt(cur.valid),tx,qy+(three?y3:y2)+62);
   var ok=cur.status==='active';x.fillStyle=ok?'#1F7A4D':'#8A2F46';x.fillRect(X,Y+BH-230,BW,230);
-  x.fillStyle='#fff';x.font='800 46px '+F;x.fillText(ok?('Active '+(cur.ed?'educator':'student')+' · valid with photo ID'):'Not currently active',X+50,Y+BH-130);
-  x.font='600 30px '+F;x.fillText('Scan the code to verify · The Nail Juice Academy',X+50,Y+BH-70);
+  x.fillStyle='#fff';x.font='800 46px '+F;x.fillText(ok?('Active '+(cur.ed?'educator':'student')+' · valid with photo ID'):'Not currently active',X+50,Y+BH-150);
+  x.font='600 28px '+F;x.fillText('Verify: scan the code · 757-820-8652',X+50,Y+BH-85);var l2='support@thenailjuiceacademy.com · VA DPOR School Lic. #1209005253',f2=28;while(x.measureText(l2).width>BW-100&&f2>18){f2-=1;x.font='600 '+f2+'px '+F;}x.fillText(l2,X+50,Y+BH-45);
   x.restore();x.strokeStyle='#2E150B';x.lineWidth=6;rr(x,X,Y,BW,BH,60);x.stroke();
   c.toBlob(function(b){if(!b)return;var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=cur.ed?'TNJA-Educator-ID.png':'TNJA-Student-ID.png';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},4000);},'image/png');
 });
