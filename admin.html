@@ -190,6 +190,14 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--coral)}
     </div>
 
     <div class="card">
+      <h2>🌟 myTNJA Pro waitlist</h2>
+      <p class="tip" style="margin-top:0">Founding members who joined the waitlist on the Founding Members page. You also get an email for each new one.</p>
+      <div id="pwStats"></div>
+      <div class="acts" style="margin:8px 0 12px"><button type="button" id="pwCopy">Copy all emails</button></div>
+      <div id="pwList"><p class="tip">Loading…</p></div>
+    </div>
+
+    <div class="card">
       <h2>😍 How easy was it?</h2>
       <p class="tip" style="margin-top:0">One-tap ratings people give right after signing up, making an account, or enrolling. Anonymous — no names or emails.</p>
       <div id="ease"><p class="tip">Loading…</p></div>
@@ -367,7 +375,33 @@ $('tf').addEventListener('submit',function(e){e.preventDefault();
   call('admin_todo_save',{p_id:TD.edit,p_title:$('tTitle').value,p_due:$('tDue').value,p_category:$('tCat').value,p_repeats:$('tRep').value,p_note:$('tNote').value,p_email:$('tEmail').checked})
   .then(function(){$('tSave').disabled=false;tdFormReset();$('tmsg').textContent=was?'Saved ✓':'Added ✓';$('tmsg').className='msg ok';return todoLoad();})
   .catch(function(err){$('tSave').disabled=false;$('tmsg').textContent=err.message;$('tmsg').className='msg err';});});
+
+var PWL={qa:'Live Q&A',lesson:'Technique lessons',product:'Product knowledge',discounts:'Discounts',jobs:'Job opportunities',team:'Tour/event team',clients:'High-profile clients',salons:'Salon connections',coaching:'Business coaching',productline:'Own product line',spotlight:'Spotlights',early:'Early access',retreats:'Retreats',community:'Community'};
+var PWS={graduate:'TNJA graduate',student:'Current student',licensed:'Licensed elsewhere',not_licensed:'Not licensed yet'};
+var pwRows=[];
+function pwLoad(){call('admin_pro_waitlist').then(function(rows){pwRows=rows||[];pwDraw();}).catch(function(e){$('pwList').innerHTML='<p class="tip">'+esc(/function|does not exist/i.test(e.message)?'Run the waitlist setup in Supabase to turn this on.':e.message)+'</p>';});}
+function pwDraw(){
+  var n=pwRows.length,wc={},pc={};
+  pwRows.forEach(function(r){(r.wants||[]).forEach(function(w){wc[w]=(wc[w]||0)+1;});pc[r.price]=(pc[r.price]||0)+1;});
+  var top=Object.keys(wc).sort(function(a,b){return wc[b]-wc[a];}).slice(0,5);
+  $('pwStats').innerHTML=n?'<div class="stats"><div class="stat"><b>'+n+'</b><span>on the waitlist</span></div>'+['15-19','20-29','30-39','40+'].map(function(p){return '<div class="stat"><b>'+(pc[p]||0)+'</b><span>$'+p+'</span></div>';}).join('')+'</div><p class="tip">Most wanted: '+top.map(function(w){return esc(PWL[w]||w)+' ('+wc[w]+')';}).join(', ')+'</p>':'';
+  $('pwList').innerHTML=n?pwRows.map(function(r){
+    return '<div class="post"><div class="meta"><b>'+esc(r.name)+'</b> · '+esc(PWS[r.status]||r.status)+' · '+new Date(r.created_at).toLocaleDateString()+'</div>'
+    +'<div class="text">'+esc(r.email)+(r.phone?' · '+esc(r.phone):'')+(r.instagram?' · @'+esc(r.instagram):'')+'\nWants: '+(r.wants||[]).map(function(w){return esc(PWL[w]||w);}).join(', ')+'\nPrice: $'+esc(r.price)+(r.notes?'\n\u201C'+esc(r.notes)+'\u201D':'')+'</div>'
+    +'<div class="acts"><button type="button" class="danger" data-pwdel="'+esc(r.id)+'">Remove</button></div></div>';}).join(''):'<p class="tip">No one yet. Share the Founding Members page to get the first sign-ups 🌱</p>';
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('[data-pwdel]');
+  if(b){if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='Tap again to remove';setTimeout(function(){b.classList.remove('arm');b.textContent='Remove';},3000);return;}
+    call('admin_pro_waitlist_delete',{p_id:b.getAttribute('data-pwdel')}).then(pwLoad).catch(function(er){alertMsg(er.message);});return;}
+  if(e.target.id==='pwCopy'){var t=pwRows.map(function(r){return r.email;}).join(', ');
+    if(!t){e.target.textContent='No emails yet';return;}
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){e.target.textContent='Copied '+pwRows.length+' ✓';},function(){prompt('Copy these emails:',t);});
+    setTimeout(function(){e.target.textContent='Copy all emails';},2500);}
+});
+function alertMsg(m){$('pwList').insertAdjacentHTML('afterbegin','<p class="tip" style="color:#C0392B">'+esc(m)+'</p>');}
 function refresh(){
+  if(!refresh.pw){refresh.pw=1;pwLoad();}
   if(!refresh.todo){refresh.todo=1;todoLoad();}
   if(!refresh.ids){refresh.ids=1;idLoad();}
   if(!refresh.roster){refresh.roster=1;call('admin_roster').then(function(r){$('rs').value=(r.students||[]).join('\n');$('ri').value=(r.instructors||[]).join('\n');$('rc').value=r.code||'';}).catch(function(){});}
