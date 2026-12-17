@@ -69,6 +69,11 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--coral)}
 .todotog .tts{margin-left:auto;font-size:12.5px;font-weight:800;color:var(--muted);text-align:right}
 .todotog .ttc{flex:0 0 32px;height:32px;border-radius:50%;background:var(--coral);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;transition:transform .2s}
 .todotog[aria-expanded="true"] .ttc{transform:rotate(180deg)}
+.foldbody{margin-top:10px}
+@media(max-width:560px){.todotog{flex-wrap:wrap;row-gap:2px}.todotog .tth{flex:1 1 0;min-width:0}.todotog .ttc{order:2}.todotog .tts{order:3;flex:1 1 100%;margin-left:0;text-align:left}}
+.bchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.bchip{background:#fff;border:2px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:800;color:var(--espresso)}
+.bchip b{color:var(--deep)}
 .todohead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:4px}
 .todohead h2{margin:0}
 .seg{display:flex;background:#fff;border:2px solid var(--line);border-radius:999px;padding:3px}
@@ -154,14 +159,27 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--coral)}
       </div>
     </div>
     <div class="card">
-      <h2>At a glance</h2>
-      <div class="stats" id="stats"></div>
+      <button type="button" class="todotog fold" aria-controls="fbGlance" aria-expanded="false"><span class="tth">📊 At a glance</span><span class="tts" id="glSum"></span><span class="ttc" aria-hidden="true">▾</span></button>
+      <div id="fbGlance" class="foldbody" hidden>
+      <div class="stats" id="stats" style="margin-top:12px"></div>
       <p class="tip">Newsletters &amp; your subscriber list live in <b>Resend</b> → Contacts / Broadcasts. Confirmed sign-ups land there automatically.</p>
+      </div>
     </div>
 
     <div class="card">
-      <h2>🔒 Class roster (private)</h2>
-      <p class="tip" style="margin-top:0">These names fill the student and instructor lists in the Practical Sign-Off tool. They&rsquo;re stored privately in your database, never in a public file. Each studio device asks for the studio code once.</p>
+      <button type="button" class="todotog fold" aria-controls="fbMem" aria-expanded="false"><span class="tth">👥 Members &amp; badges</span><span class="tts" id="memSum">Loading…</span><span class="ttc" aria-hidden="true">▾</span></button>
+      <div id="fbMem" class="foldbody" hidden>
+      <p class="tip">Everyone with a free myTNJA account, newest first, with the badges they've earned. Badges earned without an account stay anonymous, so they're only counted.</p>
+      <div id="memTally"></div>
+      <div class="row2" style="align-items:center;margin:10px 0"><input id="memQ" type="search" placeholder="Search name or email" aria-label="Search members"><div class="acts"><button type="button" id="memCopy">Copy all emails</button></div></div>
+      <div id="memList"><p class="tip">Loading…</p></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <button type="button" class="todotog fold" aria-controls="fbRoster" aria-expanded="false"><span class="tth">🔒 Class roster (private)</span><span class="tts" id="roSum"></span><span class="ttc" aria-hidden="true">▾</span></button>
+      <div id="fbRoster" class="foldbody" hidden>
+      <p class="tip">These names fill the student and instructor lists in the Practical Sign-Off tool. They&rsquo;re stored privately in your database, never in a public file. Each studio device asks for the studio code once.</p>
       <form id="rf">
         <div class="row2">
           <div><label for="rs">Students (one per line, Last, First)</label><textarea id="rs" rows="8" placeholder="Last, First"></textarea></div>
@@ -173,11 +191,13 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--coral)}
         <p class="msg" id="rmsg" role="status"></p>
         <p class="tip">Changing the code? Every studio device will ask for the new one next time the tool opens.</p>
       </form>
+      </div>
     </div>
 
     <div class="card">
-      <h2>🪪 Student and educator ID badges</h2>
-      <p class="tip" style="margin-top:0">Makes a digital ID for every student, and an educator ID for every instructor, on the <b>saved</b> roster above. It also renews the date on IDs that already exist. For each educator, type their DPOR instructor license number and its expiration date, then tap <b>Save license</b>; both show on their badge. Send each person their private link. No photos are stored. Turn an ID off if someone leaves.</p>
+      <button type="button" class="todotog fold" aria-controls="fbIds" aria-expanded="false"><span class="tth">🪪 Student and educator IDs</span><span class="tts" id="idSum">Loading…</span><span class="ttc" aria-hidden="true">▾</span></button>
+      <div id="fbIds" class="foldbody" hidden>
+      <p class="tip">Makes a digital ID for every student, and an educator ID for every instructor, on the <b>saved</b> roster above. It also renews the date on IDs that already exist. For each educator, type their DPOR instructor license number and its expiration date, then tap <b>Save license</b>; both show on their badge. Send each person their private link. No photos are stored. Turn an ID off if someone leaves.</p>
       <form id="idf">
         <div class="row2">
           <div><label for="idp">Program name on student IDs</label><input id="idp" value="Nail Technology Program" maxlength="60"></div>
@@ -187,25 +207,31 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--coral)}
         <p class="msg" id="idmsg" role="status"></p>
       </form>
       <div id="idlist"></div>
+      </div>
     </div>
 
     <div class="card">
-      <h2>🌟 myTNJA Pro waitlist</h2>
-      <p class="tip" style="margin-top:0">Founding members who joined the waitlist on the Founding Members page. You also get an email for each new one.</p>
+      <button type="button" class="todotog fold" aria-controls="fbPw" aria-expanded="false"><span class="tth">🌟 myTNJA Pro waitlist</span><span class="tts" id="pwSum">Loading…</span><span class="ttc" aria-hidden="true">▾</span></button>
+      <div id="fbPw" class="foldbody" hidden>
+      <p class="tip">Founding members who joined the waitlist on the Founding Members page. You also get an email for each new one.</p>
       <div id="pwStats"></div>
       <div class="acts" style="margin:8px 0 12px"><button type="button" id="pwCopy">Copy all emails</button></div>
       <div id="pwList"><p class="tip">Loading…</p></div>
+      </div>
     </div>
 
     <div class="card">
-      <h2>😍 How easy was it?</h2>
-      <p class="tip" style="margin-top:0">One-tap ratings people give right after signing up, making an account, or enrolling. Anonymous — no names or emails.</p>
+      <button type="button" class="todotog fold" aria-controls="fbEase" aria-expanded="false"><span class="tth">😍 How easy was it?</span><span class="tts" id="easeSum"></span><span class="ttc" aria-hidden="true">▾</span></button>
+      <div id="fbEase" class="foldbody" hidden>
+      <p class="tip">One-tap ratings people give right after signing up, making an account, or enrolling. Anonymous — no names or emails.</p>
       <div id="ease"><p class="tip">Loading…</p></div>
+      </div>
     </div>
 
     <div class="card">
-      <h2>🏅 Studio badge QR</h2>
-      <p class="tip" style="margin-top:0">Pick a badge, make a code, and show the QR on your screen (or print it). Students scan it with their phone camera and the badge lands in their collection. Codes stop working when they expire, so screenshots on Instagram won&rsquo;t work tomorrow.</p>
+      <button type="button" class="todotog fold" aria-controls="fbQr" aria-expanded="false"><span class="tth">🏅 Studio badge QR</span><span class="tts" id="qrSum"></span><span class="ttc" aria-hidden="true">▾</span></button>
+      <div id="fbQr" class="foldbody" hidden>
+      <p class="tip">Pick a badge, make a code, and show the QR on your screen (or print it). Students scan it with their phone camera and the badge lands in their collection. Codes stop working when they expire, so screenshots on Instagram won&rsquo;t work tomorrow.</p>
       <form id="qf">
         <div class="row2">
           <div><label for="qb">Badge</label><select id="qb">
@@ -219,6 +245,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--coral)}
         <p class="msg" id="qmsg" role="status"></p>
       </form>
       <div class="qrout" id="qrout" hidden><div id="qr"></div><div><div class="tip" style="margin:0">Code</div><div class="qc" id="qcode"></div><div class="tip" id="qexp"></div><button class="btn" type="button" id="qprint">🖨 Print / show big</button></div></div>
+      </div>
     </div>
 
     <div class="card" hidden>
@@ -230,14 +257,17 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--coral)}
     </div>
 
     <div class="card">
-      <h2>⏰ First dibs (members only)</h2>
-      <p class="tip" style="margin-top:0">Members see this note in their account. Post new workshop dates here 48 hours before you announce them anywhere else.</p>
+      <button type="button" class="todotog fold" aria-controls="fbDibs" aria-expanded="false"><span class="tth">⏰ First dibs (members only)</span><span class="tts" id="dibsSum"></span><span class="ttc" aria-hidden="true">▾</span></button>
+      <div id="fbDibs" class="foldbody" hidden>
+      <p class="tip">Members see this note in their account. Post new workshop dates here 48 hours before you announce them anywhere else.</p>
       <form id="df"><label for="dt">Note for members</label><textarea id="dt" rows="3" maxlength="1500" placeholder="Spring workshop dates are in! Members get first pick until..."></textarea>
         <button class="btn" type="submit">Save note</button><p class="msg" id="dmsg" role="status"></p></form>
+      </div>
     </div>
 
     <div class="card">
-      <h2>✦ Post as The Nail Juice Academy</h2>
+      <button type="button" class="todotog fold" aria-controls="fbPost" aria-expanded="false"><span class="tth">✦ Post as The Nail Juice Academy</span><span class="tts" id="postSum"></span><span class="ttc" aria-hidden="true">▾</span></button>
+      <div id="fbPost" class="foldbody" hidden>
       <form id="pf">
         <label for="pt">Topic</label>
         <select id="pt">
@@ -249,6 +279,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--coral)}
         <button class="btn" type="submit">Post with TNJA ✦ badge</button>
         <p class="msg" id="pmsg" role="status"></p>
       </form>
+      </div>
     </div>
 
     <div class="card">
@@ -376,12 +407,29 @@ $('tf').addEventListener('submit',function(e){e.preventDefault();
   .then(function(){$('tSave').disabled=false;tdFormReset();$('tmsg').textContent=was?'Saved ✓':'Added ✓';$('tmsg').className='msg ok';return todoLoad();})
   .catch(function(err){$('tSave').disabled=false;$('tmsg').textContent=err.message;$('tmsg').className='msg err';});});
 
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.fold');if(!t)return;var b=document.getElementById(t.getAttribute('aria-controls'));var on=b.hidden;b.hidden=!on;t.setAttribute('aria-expanded',on?'true':'false');});
+var BN={welcome:'welcome home',catcher:'juice catcher',wallflower:'wall flower',juicer:'in the juice',mermaid:'norfolk local',firstday:'first day',earlybird:'the early bird',nightowl:'the night owl'};
+var memRows=[];
+function memLoad(){call('admin_members').then(function(d){
+  memRows=d.members||[];var t=d.tally||{},tot=0;Object.keys(t).forEach(function(k){tot+=t[k];});
+  $('memSum').textContent=memRows.length+' member'+(memRows.length===1?'':'s')+' · '+tot+' badge'+(tot===1?'':'s')+' earned';
+  var ks=Object.keys(t).sort(function(a,b){return t[b]-t[a];});
+  $('memTally').innerHTML=ks.length?'<p class="tip" style="margin-bottom:0"><b>'+(d.earners||0)+'</b> people have earned at least one badge. Each badge so far:</p><div class="bchips">'+ks.map(function(k){return '<span class="bchip">'+esc(BN[k]||k)+' <b>'+t[k]+'</b></span>';}).join('')+'</div>':'<p class="tip">No badges earned yet.</p>';
+  memDraw();
+}).catch(function(e){$('memSum').textContent='';$('memList').innerHTML='<p class="tip">'+esc(/function|does not exist/i.test(e.message)?'Run the members setup in Supabase to turn this on.':e.message)+'</p>';});}
+function memDraw(){var q=($('memQ').value||'').toLowerCase().trim();
+  var rows=memRows.filter(function(r){return !q||((r.first_name||'')+' '+r.email).toLowerCase().indexOf(q)>=0;});
+  $('memList').innerHTML=rows.length?rows.map(function(r){return '<div class="post"><div class="meta"><b>'+esc(r.first_name||'(no name yet)')+'</b> · joined '+new Date(r.created_at).toLocaleDateString()+(r.welcome_used_at?' <span class="pill p-pin">guide unlocked</span>':'')+'</div><div class="text">'+esc(r.email)+'</div>'+((r.badges||[]).length?'<div class="bchips">'+r.badges.map(function(b){return '<span class="bchip">'+esc(BN[b]||b)+'</span>';}).join('')+'</div>':'<p class="tip" style="margin:0">No badges yet.</p>')+'</div>';}).join(''):'<p class="tip">'+(memRows.length?'No one matches that search.':'No members yet.')+'</p>';}
+$('memQ').addEventListener('input',memDraw);
+$('memCopy').addEventListener('click',function(){var b=this,t=memRows.map(function(r){return r.email;}).join(', ');if(!t){b.textContent='No emails yet';return;}
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Copied '+memRows.length+' ✓';},function(){prompt('Copy these emails:',t);});setTimeout(function(){b.textContent='Copy all emails';},2500);});
+
 var PWL={qa:'Live Q&A',lesson:'Technique lessons',product:'Product knowledge',discounts:'Discounts',jobs:'Job opportunities',team:'Tour/event team',clients:'High-profile clients',salons:'Salon connections',coaching:'Business coaching',productline:'Own product line',spotlight:'Spotlights',early:'Early access',retreats:'Retreats',community:'Community'};
 var PWS={graduate:'TNJA graduate',student:'Current student',licensed:'Licensed elsewhere',not_licensed:'Not licensed yet'};
 var pwRows=[];
-function pwLoad(){call('admin_pro_waitlist').then(function(rows){pwRows=rows||[];pwDraw();}).catch(function(e){$('pwList').innerHTML='<p class="tip">'+esc(/function|does not exist/i.test(e.message)?'Run the waitlist setup in Supabase to turn this on.':e.message)+'</p>';});}
+function pwLoad(){call('admin_pro_waitlist').then(function(rows){pwRows=rows||[];pwDraw();}).catch(function(e){$('pwSum').textContent='';$('pwList').innerHTML='<p class="tip">'+esc(/function|does not exist/i.test(e.message)?'Run the waitlist setup in Supabase to turn this on.':e.message)+'</p>';});}
 function pwDraw(){
-  var n=pwRows.length,wc={},pc={};
+  var n=pwRows.length,wc={},pc={};$('pwSum').textContent=n+' on the list';
   pwRows.forEach(function(r){(r.wants||[]).forEach(function(w){wc[w]=(wc[w]||0)+1;});pc[r.price]=(pc[r.price]||0)+1;});
   var top=Object.keys(wc).sort(function(a,b){return wc[b]-wc[a];}).slice(0,5);
   $('pwStats').innerHTML=n?'<div class="stats"><div class="stat"><b>'+n+'</b><span>on the waitlist</span></div>'+['15-19','20-29','30-39','40+'].map(function(p){return '<div class="stat"><b>'+(pc[p]||0)+'</b><span>$'+p+'</span></div>';}).join('')+'</div><p class="tip">Most wanted: '+top.map(function(w){return esc(PWL[w]||w)+' ('+wc[w]+')';}).join(', ')+'</p>':'';
@@ -401,10 +449,11 @@ document.addEventListener('click',function(e){
 });
 function alertMsg(m){$('pwList').insertAdjacentHTML('afterbegin','<p class="tip" style="color:#C0392B">'+esc(m)+'</p>');}
 function refresh(){
+  if(!refresh.mem){refresh.mem=1;memLoad();}
   if(!refresh.pw){refresh.pw=1;pwLoad();}
   if(!refresh.todo){refresh.todo=1;todoLoad();}
   if(!refresh.ids){refresh.ids=1;idLoad();}
-  if(!refresh.roster){refresh.roster=1;call('admin_roster').then(function(r){$('rs').value=(r.students||[]).join('\n');$('ri').value=(r.instructors||[]).join('\n');$('rc').value=r.code||'';}).catch(function(){});}
+  if(!refresh.roster){refresh.roster=1;call('admin_roster').then(function(r){$('rs').value=(r.students||[]).join('\n');$('ri').value=(r.instructors||[]).join('\n');$('rc').value=r.code||'';var ns=(r.students||[]).length,ni=(r.instructors||[]).length;$('roSum').textContent=ns+' student'+(ns===1?'':'s')+' · '+ni+' instructor'+(ni===1?'':'s');}).catch(function(){});}
   call('admin_stats').then(function(s){
     $('stats').innerHTML=[['posts','Posts'],['replies','Replies'],['hidden','Hidden'],['subscribers','Subscribers'],['pending','Unconfirmed'],['alerts','Reply alerts on']]
       .map(function(k){return '<div class="stat"><b>'+(s[k[0]]||0)+'</b><span>'+k[1]+'</span></div>';}).join('');
@@ -412,11 +461,12 @@ function refresh(){
       $('stats').insertAdjacentHTML('afterbegin','<div class="stat" id="stTodo"><b>0</b><span>To-dos this week</span></div>');tdRender();
       $('stats').insertAdjacentHTML('beforeend',[['members','Members'],['badges','Badges earned']]
         .map(function(k){return '<div class="stat"><b>'+(m[k[0]]||0)+'</b><span>'+k[1]+'</span></div>';}).join(''));
+      $('glSum').textContent=(s.subscribers||0)+' subscribers · '+(m.members||0)+' members · '+(s.posts||0)+' posts';
     });
   }).catch(function(){});
   call('admin_ratings').then(function(rows){
     var nm={newsletter:'Get the Juice sign-up',account:'Making an account',enrolled:'Enrolling'};
-    $('ease').innerHTML=(rows&&rows.length?rows.map(function(r){var avg=(r.s1+2*r.s2+3*r.s3+4*r.s4)/r.total;
+    var nt=0;(rows||[]).forEach(function(r){nt+=r.total;});$('easeSum').textContent=nt+' rating'+(nt===1?'':'s');$('ease').innerHTML=(rows&&rows.length?rows.map(function(r){var avg=(r.s1+2*r.s2+3*r.s3+4*r.s4)/r.total;
       return '<div class="post"><div class="meta"><b>'+esc(nm[r.place]||r.place)+'</b> · '+r.total+' rating'+(r.total>1?'s':'')+'</div><div class="text">😣 '+r.s1+' &nbsp; 😐 '+r.s2+' &nbsp; 🙂 '+r.s3+' &nbsp; 😍 '+r.s4+' &nbsp; — average '+avg.toFixed(1)+' of 4'+(r.rough_30d?' &nbsp;<span class="pill p-rep">'+r.rough_30d+' rough in last 30 days</span>':'')+'</div></div>';}).join(''):'<p class="tip">No ratings yet.</p>');
   }).catch(function(){});
   call('admin_posts').then(function(rows){all=rows||[];draw();}).catch(function(e){$('list').innerHTML='<p class="msg err">'+esc(e.message)+'</p>';});
@@ -489,6 +539,7 @@ function wShow(r){var w=$('wres');w.hidden=false;var who=r.email?' ('+esc(r.firs
 $('wf').addEventListener('submit',function(e){e.preventDefault();if(!$('wc').value.trim())return;call('admin_welcome',{p_code:$('wc').value,p_redeem:false}).then(wShow).catch(function(err){wShow({status:'x'});$('wres').textContent=err.message;});});
 // ---- student ID badges ----
 function idLoad(){call('admin_ids').then(function(rows){var L=$('idlist');
+  var na=rows.filter(function(r){return r.active;}).length;$('idSum').textContent=rows.length?na+' active · '+(rows.length-na)+' off':'none yet';
   if(!rows.length){L.innerHTML='<p class="tip">No IDs yet. Save your roster, pick a date, then tap Create or renew IDs.</p>';return;}
   L.innerHTML=rows.map(function(r){var v=String(r.valid||'').split('-');var d=v.length===3?new Date(+v[0],+v[1]-1,+v[2]).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'';
     return '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line)"><div style="flex:1 1 200px;min-width:0"><b>'+esc(r.name)+'</b>'+(r.role==='educator'?' <span style="font-size:11px;font-weight:800;letter-spacing:1px;background:#2E150B;color:#FFC24B;border-radius:99px;padding:2px 8px;vertical-align:middle">EDUCATOR</span>':'')+'<br><span style="font-size:13px">'+esc(r.id)+' · valid through '+esc(d)+' · '+(r.active?'active':'<b>turned off</b>')+'</span></div>'
