@@ -177,7 +177,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--coral)}
     </div>
 
     <div class="card">
-      <button type="button" class="todotog fold" aria-controls="fbRoster" aria-expanded="false"><span class="tth">🔒 Class roster (private)</span><span class="tts" id="roSum"></span><span class="ttc" aria-hidden="true">▾</span></button>
+      <button type="button" class="todotog fold" aria-controls="fbRoster" aria-expanded="false"><span class="tth">🔒 Nail class roster (private)</span><span class="tts" id="roSum"></span><span class="ttc" aria-hidden="true">▾</span></button>
       <div id="fbRoster" class="foldbody" hidden>
       <p class="tip">These names fill the student and instructor lists in the Practical Sign-Off tool. They&rsquo;re stored privately in your database, never in a public file. Each studio device asks for the studio code once.</p>
       <form id="rf">
@@ -190,6 +190,24 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--coral)}
         <button class="btn" type="submit">Save roster</button>
         <p class="msg" id="rmsg" role="status"></p>
         <p class="tip">Changing the code? Every studio device will ask for the new one next time the tool opens.</p>
+      </form>
+      </div>
+    </div>
+
+    <div class="card">
+      <button type="button" class="todotog fold" aria-controls="fbWax" aria-expanded="false"><span class="tth">🔒 Wax class roster (private)</span><span class="tts" id="wxSum"></span><span class="ttc" aria-hidden="true">▾</span></button>
+      <div id="fbWax" class="foldbody" hidden>
+      <p class="tip">These names fill the student and instructor lists in the <b>Wax</b> Practical Sign-Off tool. This roster is separate from the nail roster and has its own studio code.</p>
+      <form id="wf">
+        <div class="row2">
+          <div><label for="ws">Wax students (one per line, Last, First)</label><textarea id="ws" rows="8" placeholder="Last, First"></textarea></div>
+          <div><label for="wi">Wax instructors (one per line)</label><textarea id="wi" rows="8"></textarea></div>
+        </div>
+        <label for="wc">Wax studio code (at least 6 letters/numbers, different from the nail code)</label>
+        <div class="row2" style="align-items:center"><input id="wc" autocomplete="off" style="text-transform:uppercase;letter-spacing:2px"><button class="btn" type="button" id="wcnew" style="margin-top:0;background:#fff;color:#E8552E;border:2px solid var(--line)">Make a new code</button></div>
+        <button class="btn" type="submit">Save wax roster</button>
+        <p class="msg" id="wmsg" role="status"></p>
+        <p class="tip">Changing the code? Every device using the wax tool will ask for the new one next time it opens.</p>
       </form>
       </div>
     </div>
@@ -449,6 +467,7 @@ document.addEventListener('click',function(e){
 });
 function alertMsg(m){$('pwList').insertAdjacentHTML('afterbegin','<p class="tip" style="color:#C0392B">'+esc(m)+'</p>');}
 function refresh(){
+  if(!refresh.wax){refresh.wax=1;wxLoad();}
   if(!refresh.mem){refresh.mem=1;memLoad();}
   if(!refresh.pw){refresh.pw=1;pwLoad();}
   if(!refresh.todo){refresh.todo=1;todoLoad();}
@@ -565,6 +584,16 @@ $('rf').addEventListener('submit',function(e){e.preventDefault();$('rmsg').textC
   call('admin_roster_save',{p_students:lines('rs'),p_instructors:lines('ri'),p_code:$('rc').value.trim()||null})
   .then(function(){$('rmsg').textContent='Saved — '+lines('rs').length+' students, '+lines('ri').length+' instructors.';$('rmsg').className='msg ok';})
   .catch(function(err){$('rmsg').textContent=err.message;$('rmsg').className='msg err';});});
+// ---- wax class roster ----
+function wxSum(ns,ni){$('wxSum').textContent=ns+' student'+(ns===1?'':'s')+' · '+ni+' instructor'+(ni===1?'':'s');}
+function wxLoad(){call('admin_wax_roster').then(function(r){$('ws').value=(r.students||[]).join('\n');$('wi').value=(r.instructors||[]).join('\n');$('wc').value=r.code||'';wxSum((r.students||[]).length,(r.instructors||[]).length);})
+  .catch(function(e){$('wxSum').textContent='';$('wmsg').textContent=/function|does not exist/i.test(e.message)?'Run the wax roster setup in Supabase to turn this on.':e.message;$('wmsg').className='msg err';});}
+$('wcnew').addEventListener('click',function(){var a='23456789ABCDEFGHJKMNPQRSTUVWXYZ',c='';for(var i=0;i<6;i++)c+=a[Math.floor(Math.random()*a.length)];$('wc').value=c;});
+$('wf').addEventListener('submit',function(e){e.preventDefault();$('wmsg').textContent='Saving…';$('wmsg').className='msg';
+  var lines=function(id){return $(id).value.split('\n').map(function(x){return x.trim();}).filter(Boolean);};
+  call('admin_wax_roster_save',{p_students:lines('ws'),p_instructors:lines('wi'),p_code:$('wc').value.trim()||null})
+  .then(function(){$('wmsg').textContent='Saved — '+lines('ws').length+' students, '+lines('wi').length+' instructors.';$('wmsg').className='msg ok';wxSum(lines('ws').length,lines('wi').length);})
+  .catch(function(err){$('wmsg').textContent=err.message;$('wmsg').className='msg err';});});
 // ---- first dibs ----
 $('df').addEventListener('submit',function(e){e.preventDefault();$('dmsg').textContent='Saving…';$('dmsg').className='msg';
   call('admin_first_dibs',{p_text:$('dt').value.trim()}).then(function(){$('dmsg').textContent='Saved — members see it now.';$('dmsg').className='msg ok';})
