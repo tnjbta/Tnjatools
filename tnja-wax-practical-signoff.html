@@ -373,9 +373,9 @@ function askCode(msg){
   var ov=document.getElementById('codeov');
   if(!ov){
     ov=document.createElement('div');ov.id='codeov';
-    ov.setAttribute('style','position:fixed;inset:0;z-index:999;background:rgba(46,21,11,.85);display:flex;align-items:center;justify-content:center;padding:20px;font-family:Inter,Arial,sans-serif');
+    ov.setAttribute('style','position:fixed;inset:0;z-index:999;background:rgba(46,21,11,.85);display:flex;align-items:center;justify-content:center;padding:20px;font-family:\'Instrument Sans\',Arial,sans-serif');
     ov.innerHTML='<form id="codef" style="background:#FFF7F0;border-radius:20px;padding:24px 22px;max-width:360px;width:100%;text-align:center;color:#2E150B">'
-      +'<div style="font-size:34px">🔒</div><h2 style="font-family:Fraunces,serif;margin:6px 0 4px">Wax studio code</h2>'
+      +'<div style="font-size:34px">🔒</div><h2 style="font-family:\'Bricolage Grotesque\',Arial,sans-serif;margin:6px 0 4px">Wax studio code</h2>'
       +'<p style="font-size:14px;margin:0 0 12px">Ask your instructor for the wax studio code. You only enter it once \u2014 this device remembers it.</p>'
       +'<input id="codein" autocomplete="off" autocapitalize="characters" style="width:100%;border:2px solid #FFD9C2;border-radius:12px;padding:12px;font-size:20px;letter-spacing:3px;text-align:center;text-transform:uppercase" aria-label="Wax studio code">'
       +'<p id="codemsg" style="color:#C0392B;font-size:13px;font-weight:700;min-height:18px;margin:8px 0"></p>'
