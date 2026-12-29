@@ -159,7 +159,7 @@ footer li{list-style:none;padding:3px 0;font-size:14px}
 .skiplink:focus{left:0}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #FF3D8A;outline-offset:2px;border-radius:4px}
 
-.heroscene{position:relative;width:100%;margin:0;overflow:hidden;height:clamp(280px,42vw,500px)}
+.heroscene{position:relative;width:100%;margin:0;overflow:hidden;height:clamp(280px,42vw,max(500px,min(64vh,680px)))}
 .heroscene .herologo{position:absolute;left:50%;top:9%;transform:translateX(-50%);height:clamp(58px,11vw,104px);width:auto;filter:drop-shadow(0 0 14px rgba(255,226,184,.95)) drop-shadow(0 0 30px rgba(255,182,72,.7));z-index:2}
 .heroscene-cap{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-style:italic;font-weight:700;font-size:clamp(12px,1.8vw,15px);color:#A8562F;text-shadow:0 1px 8px #FFF1E6,0 0 14px #FFF1E6;z-index:3;pointer-events:none}
 @media (prefers-reduced-motion: no-preference){.heroscene .herologo{animation:logofloat 5s ease-in-out infinite}@keyframes logofloat{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-6px)}}}
@@ -326,8 +326,8 @@ box-shadow:0 6px 16px rgba(0,0,0,.4);display:flex;align-items:center;justify-con
 <stop offset="0" stop-color="#FFF3D6"/><stop offset="1" stop-color="#FFD9A1"/>
 </linearGradient>
 </defs>
-<rect width="1200" height="500" fill="url(#hsky)"/>
-<rect class="nightshade" width="1200" height="500" fill="#1D0A18" opacity=".5" style="mix-blend-mode:multiply"/>
+<rect x="-3000" width="7200" height="500" fill="url(#hsky)"/>
+<rect class="nightshade" x="-3000" width="7200" height="500" fill="#1D0A18" opacity=".5" style="mix-blend-mode:multiply"/>
 <g class="starfield" fill="#fff">
 <circle cx="70" cy="44" r="2.2" opacity=".9"/><circle cx="170" cy="86" r="1.5" opacity=".55"/><circle cx="300" cy="36" r="2" opacity=".8"/>
 <circle cx="430" cy="70" r="1.4" opacity=".5"/><circle cx="700" cy="40" r="1.6" opacity=".6"/><circle cx="820" cy="78" r="1.4" opacity=".55"/>
@@ -362,7 +362,7 @@ box-shadow:0 6px 16px rgba(0,0,0,.4);display:flex;align-items:center;justify-con
 </g>
 <g transform="translate(0,140)">
 <ellipse cx="600" cy="230" rx="430" ry="190" fill="url(#hhalo)" opacity=".8"/>
-<path d="M0 330 Q 300 318 600 326 T 1200 324 L 1200 360 L 0 360 Z" fill="#4A2412"/>
+<path d="M-3000 330 L0 330 Q 300 318 600 326 T 1200 324 L 4200 324 L 4200 360 L -3000 360 Z" fill="#4A2412"/>
 <!-- building -->
 <g>
 <rect x="225" y="112" width="750" height="218" rx="6" fill="#FFF1E6" stroke="#4A2412" stroke-width="4"/>
@@ -448,6 +448,7 @@ box-shadow:0 6px 16px rgba(0,0,0,.4);display:flex;align-items:center;justify-con
 </g>
 </svg>
 <div class="herofade"></div>
+<script>(function(){var h=document.querySelector(".heroscene"),s=h&&h.querySelector(".herospark");if(!s)return;function fit(){s.setAttribute("preserveAspectRatio",h.clientWidth/h.clientHeight>2.4?"xMidYMax meet":"xMidYMid slice")}fit();addEventListener("resize",fit)})();</script>
 </div>
   <div class="heroin">
     
