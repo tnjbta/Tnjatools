@@ -88,7 +88,9 @@ footer a{color:#FFD9C2}
 @keyframes mss2{0%{opacity:0;transform:translate(330px,120px) rotate(-22deg)}4%{opacity:1}16%{opacity:1}20%,100%{opacity:0;transform:translate(70px,225px) rotate(-22deg)}}}
 .mpill{font-size:11px;font-weight:800;letter-spacing:2px;color:#FFF7F0;border:1.5px solid #FFF7F0;border-radius:999px;padding:5px 12px}
 .mname{font-family:var(--script);font-size:32px;line-height:1.25;padding-bottom:2px;color:#fff;overflow-wrap:anywhere;text-shadow:0 2px 10px rgba(46,21,11,.45)}
-.msince{font-size:12.5px;white-space:nowrap;font-weight:600;color:#FFF7F0;text-shadow:0 1px 6px rgba(46,21,11,.5)}
+.mside{flex:none;display:flex;flex-direction:column;align-items:flex-end;margin-top:6px;text-align:right}.mside .mpill{margin-top:0}
+.msl{margin-top:7px;font-size:9.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#FFE9DC;text-shadow:0 1px 6px rgba(46,21,11,.55)}
+.msince{font-size:12.5px;white-space:nowrap;font-weight:700;color:#fff;text-shadow:0 1px 6px rgba(46,21,11,.55)}
 .mbot{padding:18px 22px 20px;display:flex;align-items:center;gap:18px}
 #mqr{width:118px;height:118px;flex:none;border-radius:12px;background:#fff;padding:6px}
 #mqr img,#mqr canvas{width:100% !important;height:100% !important;display:block}
@@ -329,7 +331,7 @@ footer a{color:#FFD9C2}
 </g>
 </g>
 </svg><img id="mlogo" src="tnja-logo.png" alt="" hidden>
-<div class="mrow"><div><div class="mname" id="mname"></div><div class="msince" id="msince"></div></div><span class="mpill">MEMBER</span></div></div>
+<div class="mrow"><div><div class="mname" id="mname"></div></div><div class="mside"><span class="mpill">MEMBER</span><div class="msl">member since</div><div class="msince" id="msince"></div></div></div></div>
       <div class="mbot"><div id="mqr" role="img" aria-label="Code that opens your TNJA account"></div>
         <div class="mf"><div><small>BADGES EARNED</small><b id="mbadges" class="big"></b></div><div><small>MEMBER CODE</small><b id="mcode"></b></div><div class="mschool">The Nail Juice Academy&#174;</div></div></div>
     </div>
@@ -422,7 +424,7 @@ function draw(m){
 var mcur=null;
 function mcardDraw(m,n){
   var j=m.joined?new Date(m.joined):new Date();
-  mcur={name:m.first_name||'TNJA Member',since:'Member since '+j.toLocaleDateString('en-US',{month:'long',year:'numeric'}),badges:String(n),code:m.code||''};
+  mcur={name:m.first_name||'TNJA Member',since:j.toLocaleDateString('en-US',{month:'long',year:'numeric'}),badges:String(n),code:m.code||''};
   $('mname').textContent=mcur.name;$('msince').textContent=mcur.since;$('mbadges').textContent=mcur.badges;$('mcode').textContent=mcur.code;
   var q=$('mqr');q.textContent='';
   if(window.QRCode)new QRCode(q,{text:new URL('account.html',location.href).href,width:236,height:236,colorDark:'#2E150B',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
@@ -443,7 +445,7 @@ $('msave').addEventListener('click',function(){
   x.restore();
   x.strokeStyle='#FFF7F0';x.lineWidth=4;mrr(x,X+BW-278,Y+58,230,76,38);x.stroke();x.fillStyle='#FFF7F0';x.font='800 32px '+F;x.textAlign='center';x.fillText('MEMBER',X+BW-163,Y+108);
   x.textAlign='left';x.fillStyle='#fff';x.shadowColor='rgba(46,21,11,.45)';x.shadowBlur=22;x.shadowOffsetY=4;var fs=88;x.font=fs+"px 'Kaushan Script',cursive";while(x.measureText(mcur.name).width>BW-380&&fs>44){fs-=4;x.font=fs+"px 'Kaushan Script',cursive";}
-  x.fillText(mcur.name,X+58,Y+128);x.fillStyle='#FFF7F0';x.font='600 36px '+F;x.fillText(mcur.since,X+58,Y+190);x.shadowColor='transparent';x.shadowBlur=0;x.shadowOffsetY=0;
+  x.fillText(mcur.name,X+58,Y+128);x.textAlign='right';x.fillStyle='#FFE9DC';x.font='800 24px '+F;try{x.letterSpacing='4px';}catch(e){}x.fillText('MEMBER SINCE',X+BW-48,Y+180);try{x.letterSpacing='0px';}catch(e){}x.fillStyle='#fff';x.font='700 34px '+F;x.fillText(mcur.since,X+BW-48,Y+224);x.textAlign='left';x.shadowColor='transparent';x.shadowBlur=0;x.shadowOffsetY=0;
   var qs=340,qx=X+60,qy=Y+TH+56;x.fillStyle='#fff';mrr(x,qx,qy,qs,qs,30);x.fill();
   var qc=$('mqr').querySelector('canvas'),qi=$('mqr').querySelector('img');try{x.drawImage((qc&&qc.width)?qc:qi,qx+18,qy+18,qs-36,qs-36);}catch(e){}
   var tx=qx+qs+56;x.fillStyle='#FFC24B';x.font='800 30px '+F;x.fillText('BADGES EARNED',tx,qy+40);x.fillText('MEMBER CODE',tx,qy+222);
