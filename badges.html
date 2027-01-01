@@ -193,6 +193,32 @@ footer a{color:#FFD9C2}
 <script>(function(){try{if(localStorage.getItem('tnja_member_seen')){document.getElementById('bm1').textContent='MEMBERSHIP DETAILS';document.getElementById('bmp').textContent='Welcome back, member. Your badges, perks and card are waiting.';document.getElementById('bms').textContent='Thanks for being part of the community 🧡';}}catch(e){}})();</script>
 </section>
 
+<section class="bcore" id="coreset" aria-label="Core set tracker">
+<style>
+.bcore{margin:22px auto 0;max-width:560px;background:#FFF7F0;border:3px solid #FFC24B;border-radius:26px;padding:22px 18px 18px;text-align:center;box-shadow:0 12px 28px rgba(247,163,34,.22);color:#4A2412}
+.bcore .ck{font-size:11.5px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:#E8552E}
+.bcore h2{font-family:var(--display,'Bricolage Grotesque',sans-serif);font-weight:800;font-size:clamp(24px,6vw,30px);line-height:1.1;margin:4px 0 6px;color:#2E150B}
+.bcore p{font-size:15px;line-height:1.45;margin:0 auto 14px;max-width:430px;color:#4A2412}
+.bcore .bar{height:14px;border-radius:999px;background:#FFE9DC;overflow:hidden;margin:0 auto 6px;max-width:420px}
+.bcore .bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#FF3D8A,#FF6B35,#F7A322);transition:width .6s ease}
+.bcore .cnt{font-weight:800;font-size:15px;color:#E8552E;margin-bottom:12px}
+.bcore .slots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 6px;max-width:400px;margin:0 auto}
+.bcore .s{position:relative;background:none;border:0;padding:0;cursor:pointer;font:inherit}
+.bcore .s svg{display:block;width:100%;max-width:112px;margin:0 auto;height:auto}
+.bcore .s.no svg{opacity:.8}
+.bcore .s.got:after{content:"\2713";position:absolute;right:12%;top:2%;width:24px;height:24px;border-radius:50%;background:#3FA66B;color:#fff;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid #FFF7F0}
+.bcore .s:focus-visible{outline:3px solid #FF6B35;outline-offset:3px;border-radius:12px}
+.bcore small{display:block;margin-top:12px;font-size:12.5px;color:#A8562F}
+</style>
+  <div class="ck">the core nine</div>
+  <h2>collect the core set 🎁</h2>
+  <p id="coreMsg">Earn all nine in the studio by graduation day to unlock your TNJA graduation keepsake.</p>
+  <div class="bar" aria-hidden="true"><i id="coreBar"></i></div>
+  <div class="cnt" id="coreCnt" aria-live="polite"></div>
+  <div class="slots" id="coreSlots"></div>
+  <small>Your instructor shows a QR code when you reach each one. Your other badges still count toward your collection; these nine unlock the keepsake.</small>
+</section>
+
 <section class="bsec">
   <h2>earned <span class="bnum" id="nEarned">0</span></h2>
   <p id="bwait" hidden style="margin:-4px 0 14px;font-size:14.5px;font-weight:700;color:#A8562F">🔓 Not saved yet. <a href="account.html" style="color:#E8552E">Join free to keep them &rarr;</a></p>
@@ -208,7 +234,7 @@ footer a{color:#FFD9C2}
 
 <section class="bsec bnote">
   <h2>studio badges 💅</h2>
-  <p>First day, night owl, graduate! and the rest are earned in real life. When you reach one of those milestones, like your first day on site or graduation day, your instructor will show a QR code on a screen in the studio. Scan it with your phone camera and the badge lands right here.</p>
+  <p>First day, first manicure, full set on me, graduate! and the rest are earned in real life. When you reach one of those milestones, like your first day on site or graduation day, your instructor will show a QR code on a screen in the studio. Scan it with your phone camera and the badge lands right here.</p>
 </section>
 <section class="bsec bnote" id="save">
   <h2>keep them forever 🧩</h2>
@@ -240,6 +266,14 @@ function render(fresh){
     (got?ge:gl).appendChild(card);got?ne++:nl++;
   });
   document.getElementById('nEarned').textContent=ne;document.getElementById('nLeft').textContent=nl;
+  try{var cs=document.getElementById('coreSlots'),core=T.core||[],nc=0;cs.innerHTML='';
+    core.forEach(function(b){var got=!!have[b.id],k=document.createElement('button');k.type='button';k.className='s '+(got?'got':'no');
+      k.setAttribute('aria-label',b.name+(got?' — earned':' — not earned yet, tap for a clue'));k.innerHTML=T.svg(b,!got);
+      k.addEventListener('click',function(){got?T.reveal(b,false):clue(b);});cs.appendChild(k);if(got)nc++;});
+    document.getElementById('coreBar').style.width=(core.length?Math.round(nc/core.length*100):0)+'%';
+    document.getElementById('coreCnt').textContent=nc+' of '+core.length+' collected';
+    if(core.length&&nc===core.length){document.getElementById('coreCnt').textContent='Core set complete! 🎉';document.getElementById('coreMsg').textContent='You earned all nine. Your TNJA graduation keepsake is waiting for you on graduation day.';}
+    document.getElementById('coreset').hidden=!core.length;}catch(e){}
   document.getElementById('eEarned').hidden=ne>0;
   try{var mem=T.isMember();document.getElementById('bwait').hidden=mem||ne===0;
     if(!mem&&ne>0){document.getElementById('bm1').textContent='JOIN FREE TO KEEP MY BADGES';document.getElementById('bmp').textContent='You’ve earned '+ne+' badge'+(ne>1?'s':'')+' on this device. Join free and '+(ne>1?'they’re':'it’s')+' saved to your account for good, on every device.';}}catch(e){}
