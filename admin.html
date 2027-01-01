@@ -192,6 +192,19 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--coral)}
     </div>
 
     <div class="card">
+      <button type="button" class="todotog fold" aria-controls="fbCoach" aria-expanded="false"><span class="tth">🎓 Instructor questions (private)</span><span class="tts" id="coSum"></span><span class="ttc" aria-hidden="true">▾</span></button>
+      <div id="fbCoach" class="foldbody" hidden>
+      <p class="tip">Questions your instructors couldn&rsquo;t answer in class, sent from the Instructor Coach tool in Schoology. Type your answer and it shows in their tool, so they have it next time.</p>
+      <form id="cof">
+        <label for="coc">Instructor code (at least 6 letters/numbers &mdash; not the studio code students know)</label>
+        <div class="row2" style="align-items:center"><input id="coc" autocomplete="off" style="text-transform:uppercase;letter-spacing:2px"><button class="btn" type="submit" style="margin-top:0">Save code</button></div>
+        <p class="msg" id="comsg" role="status"></p>
+      </form>
+      <div id="coList"><p class="tip">Loading…</p></div>
+      </div>
+    </div>
+
+    <div class="card">
       <button type="button" class="todotog fold" aria-controls="fbRoster" aria-expanded="false"><span class="tth">🔒 Nail class roster (private)</span><span class="tts" id="roSum"></span><span class="ttc" aria-hidden="true">▾</span></button>
       <div id="fbRoster" class="foldbody" hidden>
       <p class="tip">These names fill the student and instructor lists in the Practical Sign-Off tool. They&rsquo;re stored privately in your database, never in a public file. Each studio device asks for the studio code once.</p>
@@ -512,6 +525,7 @@ document.addEventListener('click',function(e){
 function alertMsg(m){$('pwList').insertAdjacentHTML('afterbegin','<p class="tip" style="color:#C0392B">'+esc(m)+'</p>');}
 function refresh(){
   if(!refresh.wax){refresh.wax=1;wxLoad();}
+  if(!refresh.co){refresh.co=1;coLoad();}
   if(!refresh.mem){refresh.mem=1;memLoad();}
   if(!refresh.pw){refresh.pw=1;pwLoad();}
   if(!refresh.todo){refresh.todo=1;todoLoad();}
@@ -628,6 +642,26 @@ $('idf').addEventListener('submit',function(e){e.preventDefault();$('idmsg').tex
   call('admin_ids_issue',{p_program:$('idp').value.trim(),p_valid:$('idv').value})
   .then(function(n){$('idmsg').textContent=n?('Made '+n+' new ID'+(n>1?'s':'')+'. Copy each link below and send it to that person.'):'No new IDs needed. Dates are renewed.';$('idmsg').className='msg ok';idLoad();})
   .catch(function(err){$('idmsg').textContent=err.message;$('idmsg').className='msg err';});});
+// ---- instructor questions ----
+function coDate(s){var p=String(s||'').split('-');if(p.length!==3)return '';return new Date(+p[0],+p[1]-1,+p[2]).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});}
+function coLoad(){call('admin_coach').then(function(r){$('coc').value=r.code||'';var it=r.items||[],w=it.filter(function(x){return !x.a;}).length;
+    $('coSum').textContent=it.length?(w?w+' waiting':'all answered'):'';
+    if(!it.length){$('coList').innerHTML='<p class="tip">No questions yet.</p>';return;}
+    $('coList').innerHTML=it.map(function(x){return '<div class="coq" data-id="'+x.id+'" style="border:2px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;background:#fff">'
+      +'<p class="tip" style="margin:0">'+esc(x.who)+' · '+esc(coDate(x.at))+(x.a?'':' · <b style="color:#B23A17">waiting</b>')+'</p>'
+      +'<p style="font-weight:700;margin:4px 0 8px">'+esc(x.q)+'</p>'
+      +'<label for="coa'+x.id+'">Your answer</label><textarea id="coa'+x.id+'" rows="3" maxlength="1500">'+esc(x.a||'')+'</textarea>'
+      +'<div class="acts" style="margin-top:8px"><button type="button" data-coact="save">Save answer</button><button type="button" data-coact="del">Delete</button></div>'
+      +'<p class="msg" role="status"></p></div>';}).join('');})
+  .catch(function(e){$('coSum').textContent='';$('coList').innerHTML='<p class="msg err">'+esc(/function|does not exist|schema cache/i.test(e.message)?'Run the Instructor Coach setup in Supabase to turn this on.':e.message)+'</p>';});}
+$('cof').addEventListener('submit',function(e){e.preventDefault();$('comsg').textContent='Saving…';$('comsg').className='msg';
+  call('admin_coach_code',{p_code:$('coc').value.trim()}).then(function(){$('comsg').textContent='Saved. Give this code to your instructors only.';$('comsg').className='msg ok';})
+  .catch(function(err){$('comsg').textContent=err.message;$('comsg').className='msg err';});});
+$('coList').addEventListener('click',function(e){var b=e.target.closest('button[data-coact]');if(!b)return;var box=b.closest('.coq'),id=+box.dataset.id,m=box.querySelector('.msg');
+  if(b.dataset.coact==='save'){m.textContent='Saving…';m.className='msg';
+    call('admin_coach_answer',{p_id:id,p_a:box.querySelector('textarea').value}).then(function(){m.textContent='Saved. It now shows in the instructor tool.';m.className='msg ok';setTimeout(coLoad,900);}).catch(function(err){m.textContent=err.message;m.className='msg err';});}
+  else{if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again to delete';return;}
+    call('admin_coach_delete',{p_id:id}).then(coLoad).catch(function(err){m.textContent=err.message;m.className='msg err';});}});
 // ---- class roster ----
 function cohDate(s){var p=String(s||'').split('-');if(p.length!==3)return '';return new Date(+p[0],+p[1]-1,+p[2]).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});}
 function cohLoad(){return call('admin_cohort').then(function(r){$('rcn').value=r.name||'';$('rcd').value=r.start||'';
