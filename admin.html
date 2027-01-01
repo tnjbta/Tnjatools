@@ -192,8 +192,31 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--coral)}
     </div>
 
     <div class="card">
-      <button type="button" class="todotog fold" aria-controls="fbPw" aria-expanded="false"><span class="tth">🔑 Assessment passwords (private)</span><span class="tts" id="pwbSum"></span><span class="ttc" aria-hidden="true">▾</span></button>
-      <div id="fbPw" class="foldbody" hidden>
+      <button type="button" class="todotog fold" aria-controls="fbSem" aria-expanded="false"><span class="tth">📅 Semester dates (On-Site Run Sheet)</span><span class="tts" id="semSum"></span><span class="ttc" aria-hidden="true">▾</span></button>
+      <div id="fbSem" class="foldbody" hidden>
+      <p class="tip">Set these once when a new semester starts. Every instructor&rsquo;s On-Site Run Sheet reads them from here, so nobody sets a date on the run sheet itself. The semester name shown on the run sheet is the cohort name in the nail class roster card.</p>
+      <form id="semf">
+        <label for="semStart">Week 1 starts (the first Monday of the course)</label>
+        <input type="date" id="semStart" required>
+        <p class="tip" style="margin:4px 0 10px">Pre-orientation is the Saturday before and orientation is the Sunday before. If you pick either of those, the run sheet uses the Monday that follows.</p>
+        <label for="semWrap">Wrap-Up &amp; Release</label>
+        <div class="row2" style="align-items:center"><input type="date" id="semWrap"><select id="semWrapT" aria-label="Wrap-Up and Release start time"><option value="480">8:00 AM start</option><option value="510">8:30 AM start</option><option value="540">9:00 AM start</option><option value="570">9:30 AM start</option><option value="600">10:00 AM start</option><option value="630">10:30 AM start</option><option value="660">11:00 AM start</option><option value="690">11:30 AM start</option><option value="720">12:00 PM start</option><option value="750">12:30 PM start</option><option value="780">1:00 PM start</option><option value="810">1:30 PM start</option><option value="840">2:00 PM start</option><option value="870">2:30 PM start</option><option value="900">3:00 PM start</option><option value="930">3:30 PM start</option><option value="960">4:00 PM start</option><option value="990">4:30 PM start</option><option value="1020">5:00 PM start</option><option value="1050">5:30 PM start</option><option value="1080">6:00 PM start</option></select></div>
+        <label for="semBreak" style="margin-top:10px">Closure week comes after program week (0 for none)</label>
+        <input type="number" id="semBreak" min="0" max="15" value="0">
+        <label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="semAuto" checked style="width:auto"> Flag Thanksgiving, Christmas Day and New Year&rsquo;s Day as closed automatically</label>
+        <label for="semClosed" style="margin-top:10px">Other closed days (one per line: the date as year-month-day, then the name)</label>
+        <textarea id="semClosed" rows="3" placeholder="2027-02-10 Staff training"></textarea>
+        <label for="semExtra">Other breaks to show (one per line)</label>
+        <textarea id="semExtra" rows="2" placeholder="Winter break · Dec 24 – Jan 1"></textarea>
+        <button class="btn" type="submit">Save semester dates</button>
+        <p class="msg" id="semmsg" role="status"></p>
+      </form>
+      </div>
+    </div>
+
+    <div class="card">
+      <button type="button" class="todotog fold" aria-controls="fbPwb" aria-expanded="false"><span class="tth">🔑 Assessment passwords (private)</span><span class="tts" id="pwbSum"></span><span class="ttc" aria-hidden="true">▾</span></button>
+      <div id="fbPwb" class="foldbody" hidden>
       <p class="tip">The passwords for assessments proctored on-site. They&rsquo;re stored privately in your database, never in a file. Instructors see them in the On-Site Run Sheet after entering the instructor code. Change one here and the run sheet shows the new one right away.</p>
       <form id="pwbf">
         <div id="pwbRows"></div>
@@ -539,6 +562,7 @@ function refresh(){
   if(!refresh.wax){refresh.wax=1;wxLoad();}
   if(!refresh.co){refresh.co=1;coLoad();}
   if(!refresh.pwb){refresh.pwb=1;pwbLoad();}
+  if(!refresh.sem){refresh.sem=1;semLoad();}
   if(!refresh.mem){refresh.mem=1;memLoad();}
   if(!refresh.pw){refresh.pw=1;pwLoad();}
   if(!refresh.todo){refresh.todo=1;todoLoad();}
@@ -655,8 +679,21 @@ $('idf').addEventListener('submit',function(e){e.preventDefault();$('idmsg').tex
   call('admin_ids_issue',{p_program:$('idp').value.trim(),p_valid:$('idv').value})
   .then(function(n){$('idmsg').textContent=n?('Made '+n+' new ID'+(n>1?'s':'')+'. Copy each link below and send it to that person.'):'No new IDs needed. Dates are renewed.';$('idmsg').className='msg ok';idLoad();})
   .catch(function(err){$('idmsg').textContent=err.message;$('idmsg').className='msg err';});});
+// ---- semester dates (run sheet) ----
+var SEMMO=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function semLong(v){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');return m?SEMMO[+m[2]-1]+' '+(+m[3])+', '+m[1]:'';}
+function semSum(o){$('semSum').textContent=o&&o.start?'Week 1 starts '+semLong(o.start):'Not set yet';}
+function semLoad(){call('admin_semester').then(function(o){o=o||{};$('semStart').value=o.start||'';$('semWrap').value=o.wrap||'';$('semWrapT').value=String(o.wrapT||540);$('semBreak').value=o.breakAfter||0;$('semAuto').checked=o.auto!==false;$('semClosed').value=o.closed||'';$('semExtra').value=o.extra||'';semSum(o);})
+  .catch(function(e){$('semSum').textContent='';$('semmsg').textContent=/function|does not exist|schema cache/i.test(e.message)?'Run the semester dates setup in Supabase to turn this on.':e.message;$('semmsg').className='msg err';});}
+$('semf').addEventListener('submit',function(e){e.preventDefault();
+  var bad=$('semClosed').value.split('\n').filter(function(l){l=l.trim();return l&&!/^\d{4}-\d{2}-\d{2}(\s|$)/.test(l);});
+  if(bad.length){$('semmsg').textContent='This closed-day line needs the date first, like 2027-02-10 Staff training: "'+bad[0]+'"';$('semmsg').className='msg err';return;}
+  var o={start:$('semStart').value,wrap:$('semWrap').value,wrapT:+$('semWrapT').value||540,breakAfter:Math.max(0,Math.min(15,+$('semBreak').value||0)),auto:$('semAuto').checked,closed:$('semClosed').value.trim(),extra:$('semExtra').value.trim()};
+  $('semmsg').textContent='Saving…';$('semmsg').className='msg';
+  call('admin_semester_save',{p_sem:o}).then(function(){$('semmsg').textContent='Saved. Every run sheet shows these dates the next time it is opened.';$('semmsg').className='msg ok';semSum(o);})
+  .catch(function(err){$('semmsg').textContent=err.message;$('semmsg').className='msg err';});});
 // ---- assessment passwords ----
-var PWB=[['F5','Foundations Ch. 5 · Infection Control'],['NT2','Nail Technology Ch. 2 · General Anatomy and Physiology'],['NT3','Nail Technology Ch. 3 · Skin Structure, Disorders and Diseases'],['NT4','Nail Technology Ch. 4 · Nail Structure, Disorders and Diseases'],['F6','Foundations Ch. 6 · Chemistry and Chemical Safety'],['NT5','Nail Technology Ch. 5 · Nail Product Chemistry'],['NT6','Nail Technology Ch. 6 · Manicuring'],['NT7','Nail Technology Ch. 7 · Pedicuring'],['NT8','Nail Technology Ch. 8 · E-Filing'],['NT9','Nail Technology Ch. 9 · Nail Tips and Nail Forms'],['NT11','Nail Technology Ch. 11 · Liquid and Powder Nail Enhancements'],['NT12','Nail Technology Ch. 12 · Gel Nail Enhancements'],['BP','Board Prep assessment'],['MT','Mock Theory Exam'],['FT','Final Theory Examination']];
+var PWB=[['F5','Foundations Ch. 5 · Infection Control'],['NT2','Nail Technology Ch. 2 · General Anatomy and Physiology'],['NT3','Nail Technology Ch. 3 · Skin Structure, Disorders and Diseases'],['NT4','Nail Technology Ch. 4 · Nail Structure, Disorders and Diseases'],['F6','Foundations Ch. 6 · Chemistry and Chemical Safety'],['NT5','Nail Technology Ch. 5 · Nail Product Chemistry'],['NT6','Nail Technology Ch. 6 · Manicuring'],['NT7','Nail Technology Ch. 7 · Pedicuring'],['NT8','Nail Technology Ch. 8 · E-Filing'],['NT9','Nail Technology Ch. 9 · Nail Tips and Nail Forms'],['NT11','Nail Technology Ch. 11 · Liquid and Powder Nail Enhancements'],['NT12','Nail Technology Ch. 12 · Gel Nail Enhancements'],['MT','Mock Theory Exam'],['FT','Final Theory Examination']];
 function pwbSum(o){var n=PWB.filter(function(r){return o[r[0]];}).length;$('pwbSum').textContent=n+' of '+PWB.length+' set';}
 function pwbLoad(){$('pwbRows').innerHTML=PWB.map(function(r){return '<div class="row2" style="align-items:center;margin:6px 0"><label for="pwb_'+r[0]+'" style="margin:0">'+esc(r[1])+'</label><input id="pwb_'+r[0]+'" autocomplete="off" maxlength="60" spellcheck="false"></div>';}).join('');
   call('admin_assess_pw').then(function(o){o=o||{};PWB.forEach(function(r){$('pwb_'+r[0]).value=o[r[0]]||'';});pwbSum(o);})
