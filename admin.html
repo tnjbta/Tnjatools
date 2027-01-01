@@ -202,6 +202,11 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--coral)}
         </div>
         <label for="rc">Studio code (at least 6 letters/numbers)</label>
         <div class="row2" style="align-items:center"><input id="rc" autocomplete="off" style="text-transform:uppercase;letter-spacing:2px"><button class="btn" type="button" id="rcnew" style="margin-top:0;background:#fff;color:#E8552E;border:2px solid var(--line)">Make a new code</button></div>
+        <div class="row2" style="margin-top:12px">
+          <div><label for="rcn">Cohort name</label><input id="rcn" maxlength="60" autocomplete="off" placeholder="Winter 2027"></div>
+          <div><label for="rcd">First on-site day</label><input id="rcd" type="date"></div>
+        </div>
+        <p class="tip" id="rcinfo" style="margin:6px 0 0">The cohort name and first on-site day are how reports tell one semester&rsquo;s practical logs from the next. Set them once when a new class starts.</p>
         <button class="btn" type="submit">Save roster</button>
         <p class="msg" id="rmsg" role="status"></p>
         <p class="tip">Changing the code? Every studio device will ask for the new one next time the tool opens.</p>
@@ -511,7 +516,7 @@ function refresh(){
   if(!refresh.pw){refresh.pw=1;pwLoad();}
   if(!refresh.todo){refresh.todo=1;todoLoad();}
   if(!refresh.ids){refresh.ids=1;idLoad();}
-  if(!refresh.roster){refresh.roster=1;call('admin_roster').then(function(r){$('rs').value=(r.students||[]).join('\n');$('ri').value=(r.instructors||[]).join('\n');$('rc').value=r.code||'';var ns=(r.students||[]).length,ni=(r.instructors||[]).length;$('roSum').textContent=ns+' student'+(ns===1?'':'s')+' · '+ni+' instructor'+(ni===1?'':'s');}).catch(function(){});}
+  if(!refresh.roster){refresh.roster=1;call('admin_roster').then(function(r){$('rs').value=(r.students||[]).join('\n');$('ri').value=(r.instructors||[]).join('\n');$('rc').value=r.code||'';var ns=(r.students||[]).length,ni=(r.instructors||[]).length;$('roSum').textContent=ns+' student'+(ns===1?'':'s')+' · '+ni+' instructor'+(ni===1?'':'s');}).catch(function(){});cohLoad();}
   call('admin_stats').then(function(s){
     $('stats').innerHTML=[['posts','Posts'],['replies','Replies'],['hidden','Hidden'],['subscribers','Subscribers'],['pending','Unconfirmed'],['alerts','Reply alerts on']]
       .map(function(k){return '<div class="stat"><b>'+(s[k[0]]||0)+'</b><span>'+k[1]+'</span></div>';}).join('');
@@ -624,10 +629,18 @@ $('idf').addEventListener('submit',function(e){e.preventDefault();$('idmsg').tex
   .then(function(n){$('idmsg').textContent=n?('Made '+n+' new ID'+(n>1?'s':'')+'. Copy each link below and send it to that person.'):'No new IDs needed. Dates are renewed.';$('idmsg').className='msg ok';idLoad();})
   .catch(function(err){$('idmsg').textContent=err.message;$('idmsg').className='msg err';});});
 // ---- class roster ----
+function cohDate(s){var p=String(s||'').split('-');if(p.length!==3)return '';return new Date(+p[0],+p[1]-1,+p[2]).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});}
+function cohLoad(){return call('admin_cohort').then(function(r){$('rcn').value=r.name||'';$('rcd').value=r.start||'';
+    var t=[];if(r.saved_at)t.push('Roster last saved '+cohDate(r.saved_at)+'.');
+    var h=(r.history||[]).filter(function(x){return x.cohort!==r.name;}).map(function(x){return x.cohort+' (first on-site day '+cohDate(x.start)+')';});
+    if(h.length)t.push('Earlier cohorts: '+h.join('; ')+'.');
+    if(t.length)$('rcinfo').textContent=t.join(' ');$('rcn').disabled=false;$('rcd').disabled=false;})
+  .catch(function(e){if(/function|does not exist|schema cache/i.test(e.message)){$('rcinfo').textContent='Run the cohort dates setup in Supabase to turn these two fields on.';$('rcn').disabled=true;$('rcd').disabled=true;}});}
 $('rcnew').addEventListener('click',function(){var a='23456789ABCDEFGHJKMNPQRSTUVWXYZ',c='';for(var i=0;i<6;i++)c+=a[Math.floor(Math.random()*a.length)];$('rc').value=c;});
 $('rf').addEventListener('submit',function(e){e.preventDefault();$('rmsg').textContent='Saving…';$('rmsg').className='msg';
   var lines=function(id){return $(id).value.split('\n').map(function(x){return x.trim();}).filter(Boolean);};
   call('admin_roster_save',{p_students:lines('rs'),p_instructors:lines('ri'),p_code:$('rc').value.trim()||null})
+  .then(function(){if($('rcn').disabled)return;return call('admin_cohort_save',{p_name:$('rcn').value.trim(),p_start:$('rcd').value||null}).then(cohLoad);})
   .then(function(){$('rmsg').textContent='Saved — '+lines('rs').length+' students, '+lines('ri').length+' instructors.';$('rmsg').className='msg ok';})
   .catch(function(err){$('rmsg').textContent=err.message;$('rmsg').className='msg err';});});
 // ---- wax class roster ----
